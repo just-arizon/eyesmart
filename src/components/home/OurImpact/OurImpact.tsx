@@ -13,9 +13,12 @@ export default function OurImpact() {
   return (
     <section className={css.impact} id="impact" aria-labelledby="impact-title">
       <div className={css.heading}>
-        <span className="label">Our impact</span>
-        <h2 id="impact-title">Every eye has a story.</h2>
-      </div>
+  <span className="label">Our impact</span>
+
+  <h2 id="impact-title">
+    Every eye has a story.
+  </h2>
+</div>
       <div className={css.gallery}>
         <ImpactLine />
         {stories.map((story, i) => (

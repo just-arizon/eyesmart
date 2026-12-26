@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { reveal } from "./motion";
 import { ArrowUpRight } from "lucide-react";
 import { frames, type Panel } from "./data";
+
 export function Frame({ index }: { index: number }) {
   return (
     <span
@@ -31,14 +32,14 @@ export default function FeaturedEyewear({
       <div className="products">
         {frames.map((frame, index) => (
           <motion.button
+            key={frame.name}
             {...reveal(index * 0.11)}
             whileHover={{ scale: 1.025 }}
             whileTap={{ scale: 0.98 }}
-            key={frame.name}
             onClick={() => show({ ...frame, frame: index })}
           >
-            <Frame index={index} />
-            <span className="caption">
+            <Frame key="photo" index={index} />
+            <span key="caption" className="caption">
               <span>
                 {frame.name}
                 <span>{frame.finish}</span>
