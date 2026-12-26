@@ -12,6 +12,8 @@ import {
   ScanEye,
 } from "lucide-react";
 import { useState, useRef } from "react";
+import EyeLogo from "../components/EyeLogo";
+import "./animations.css";
 
 const categories = [
   {
@@ -75,17 +77,7 @@ export default function Home() {
     >
       <header className="flex items-center justify-between relative">
         <a className="brand flex items-center" href="#home">
-          <svg viewBox="0 0 64 46" width="56" aria-hidden="true">
-            <path
-              d="M2 23 Q31 -14 62 23 Q31 60 2 23Z"
-              stroke="currentColor"
-              strokeWidth="4"
-              fill="none"
-            />
-            <circle cx="32" cy="23" r="13" fill="#749c59" />
-            <circle cx="32" cy="23" r="8" />
-            <circle cx="36" cy="19" r="3" fill="white" />
-          </svg>
+          <EyeLogo />
           <span>
             EyeSmart<small>Vision Foundation</small>
           </span>
@@ -110,7 +102,7 @@ export default function Home() {
           <button onClick={() => show(categories[3])}>Eye Care</button>
         </nav>
         <button className="book" onClick={() => show(booking)}>
-          Book an Exam <ArrowUpRight size={19} />
+          Book a Session <ArrowUpRight size={19} />
         </button>
         <button
           className="toggle"
