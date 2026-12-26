@@ -24,8 +24,6 @@ const styles = `
     88%, 100% { transform: translate(0, 0); }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .eye-logo .iris { animation: none; }
   }
 `;
 

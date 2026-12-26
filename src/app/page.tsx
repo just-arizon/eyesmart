@@ -1,5 +1,7 @@
 "use client";
-import Image from "next/image";
+import Hero from "../components/home/Hero";
+import CategoryStrip from "../components/home/CategoryStrip";
+import { MotionConfig } from "framer-motion";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -12,8 +14,9 @@ import {
   ScanEye,
 } from "lucide-react";
 import { useState, useRef } from "react";
+
 import EyeLogo from "../components/EyeLogo";
-import "./animations.css";
+import Sections, { Frame, type Panel } from "./sections";
 
 const categories = [
   {
@@ -37,10 +40,6 @@ const categories = [
     copy: "Bring your current glasses and any questions about changes in your vision. Your optometrist can explain your results and discuss next steps.",
   },
 ];
-const about = {
-  name: "About EyeSmart",
-  copy: "EyeSmart Vision Foundation brings eye care and eyewear together in Nigeria. Visit us for an eye exam or explore frames that fit your face and everyday routine.",
-};
 const booking = {
   name: "Plan your eye exam",
   copy: "Choose a reason for your visit to see what to bring. Online booking is still in development. No appointment will be made.",
@@ -49,7 +48,6 @@ const collection = {
   name: "Explore eyewear",
   copy: "What would you like to try?",
 };
-type Panel = { name: string; copy: string };
 export default function Home() {
   const [menu, setMenu] = useState("");
   const [panel, setPanel] = useState<Panel>(collection);
@@ -66,125 +64,108 @@ export default function Home() {
     </button>
   ));
   return (
-    <main
-      id="home"
-      onKeyDown={(e) => {
-        if (e.key === "Escape") setMenu("");
-      }}
-      onClick={(e) => {
-        if (!(e.target as HTMLElement).closest("nav,.toggle")) setMenu("");
-      }}
-    >
-      <header className="flex items-center justify-between relative">
-        <a className="brand flex items-center" href="#home">
-          <EyeLogo />
-          <span>
-            EyeSmart<small>Vision Foundation</small>
-          </span>
-        </a>
-        <nav className={menu === "mobile" ? "open" : ""} aria-label="Main">
-          <a href="#home" aria-current="page" onClick={() => setMenu("")}>
-            Home
-          </a>
-          <button onClick={() => show(about)}>About Us</button>
-          <div className="relative desktop">
-            <button
-              aria-expanded={menu === "frames"}
-              onClick={() => setMenu(menu ? "" : "frames")}
-            >
-              Eyewear <ChevronDown size={16} />
-            </button>
-            {menu === "frames" && <div className="dropdown">{links}</div>}
-          </div>
-          <button className="mobile" onClick={() => show(collection)}>
-            Eyewear
-          </button>
-          <button onClick={() => show(categories[3])}>Eye Care</button>
-        </nav>
-        <button className="book" onClick={() => show(booking)}>
-          Book a Session <ArrowUpRight size={19} />
-        </button>
-        <button
-          className="toggle"
-          aria-label="Menu"
-          aria-expanded={menu === "mobile"}
-          onClick={() => setMenu(menu ? "" : "mobile")}
-        >
-          {menu ? <X /> : <Menu />}
-        </button>
-      </header>
-      <section className="hero relative overflow-hidden flex items-end text-white">
-        <Image
-          src="/hero.webp"
-          alt="A smiling woman wearing tortoiseshell frames"
-          fill
-          priority
-          unoptimized
-        />
-        <div className="relative">
-          <h1>
-            See Better.
-            <br />
-            Live Brighter.
-          </h1>
-          <p>
-            Personalised eye care and eyewear that feels like you, all in one
-            place.
-          </p>
-          <button onClick={() => show(collection)}>
-            Explore Eyewear <ArrowRight size={21} />
-          </button>
-        </div>
-      </section>
-      <section
-        className="strip grid grid-cols-2 lg:grid-cols-4"
-        aria-label="Products and services"
-      >
-        {categories.map(({ name, icon: Icon }, i) => (
-          <button key={name} onClick={() => show(categories[i])}>
-            <span>
-              <Icon />
-            </span>
-            {name}
-            <ArrowUpRight className="ml-auto" size={20} />
-          </button>
-        ))}
-      </section>
-      <dialog
-        ref={dialog}
-        aria-labelledby="title"
+    <MotionConfig reducedMotion="user">
+      <main
+        id="home"
+        onKeyDown={(e) => {
+          if (e.key === "Escape") setMenu("");
+        }}
         onClick={(e) => {
-          if (e.target === dialog.current) dialog.current.close();
+          if (!(e.target as HTMLElement).closest("nav,.toggle")) setMenu("");
         }}
       >
-        <article>
-          <button
-            className="ml-auto"
-            aria-label="Close"
-            onClick={() => dialog.current?.close()}
-          >
-            <X />
-          </button>
-          <h2 id="title">{panel.name}</h2>
-          <p>{panel.copy}</p>
-          {panel === collection ? (
-            links
-          ) : panel === booking ? (
-            <>
-              {categories.map((c) => (
-                <details key={c.name}>
-                  <summary>{c.name}</summary>
-                  <p>{c.copy}</p>
-                </details>
-              ))}
-            </>
-          ) : (
-            <button className="book" onClick={() => show(booking)}>
-              Plan your visit <ArrowRight />
+        <header className="flex items-center justify-between relative">
+          <a className="brand flex items-center" href="#home">
+            <EyeLogo />
+            <span>
+              EyeSmart<small>Vision Foundation</small>
+            </span>
+          </a>
+          <nav className={menu === "mobile" ? "open" : ""} aria-label="Main">
+            <a href="#home" aria-current="page" onClick={() => setMenu("")}>
+              Home
+            </a>
+            <button
+              onClick={() => {
+                setMenu("");
+                location.hash = "about";
+              }}
+            >
+              About Us
             </button>
-          )}
-        </article>
-      </dialog>
-    </main>
+            <div className="relative desktop">
+              <button
+                aria-expanded={menu === "frames"}
+                onClick={() => setMenu(menu ? "" : "frames")}
+              >
+                Eyewear <ChevronDown size={16} />
+              </button>
+              {menu === "frames" && <div className="dropdown">{links}</div>}
+            </div>
+            <button className="mobile" onClick={() => show(collection)}>
+              Eyewear
+            </button>
+            <button
+              onClick={() => {
+                setMenu("");
+                location.hash = "care";
+              }}
+            >
+              Eye Care
+            </button>
+          </nav>
+          <button className="book" onClick={() => show(booking)}>
+            Book a Session <ArrowUpRight size={19} />
+          </button>
+          <button
+            className="toggle"
+            aria-label="Menu"
+            aria-expanded={menu === "mobile"}
+            onClick={() => setMenu(menu ? "" : "mobile")}
+          >
+            {menu ? <X /> : <Menu />}
+          </button>
+        </header>
+        <Hero />
+        <CategoryStrip categories={categories} show={show} />
+        <Sections show={show} plan={() => show(booking)} />
+        <dialog
+          ref={dialog}
+          aria-labelledby="title"
+          onClick={(e) => {
+            if (e.target === dialog.current) dialog.current.close();
+          }}
+        >
+          <article>
+            <button
+              className="ml-auto"
+              aria-label="Close"
+              onClick={() => dialog.current?.close()}
+            >
+              <X />
+            </button>
+            {panel.frame !== undefined && <Frame index={panel.frame} />}
+            <h2 id="title">{panel.name}</h2>
+            <p>{panel.copy}</p>
+            {panel === collection ? (
+              links
+            ) : panel === booking ? (
+              <>
+                {categories.map((c) => (
+                  <details key={c.name}>
+                    <summary>{c.name}</summary>
+                    <p>{c.copy}</p>
+                  </details>
+                ))}
+              </>
+            ) : (
+              <button className="book" onClick={() => show(booking)}>
+                Plan your visit <ArrowRight />
+              </button>
+            )}
+          </article>
+        </dialog>
+      </main>
+    </MotionConfig>
   );
 }
