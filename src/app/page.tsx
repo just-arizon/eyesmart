@@ -85,25 +85,26 @@ export default function Home() {
             <a href="#home" aria-current="page" onClick={() => setMenu("")}>
               Home
             </a>
-            <button
-              onClick={() => {
-                setMenu("");
-                location.hash = "about";
-              }}
-            >
-              About Us
-            </button>
+         
             <div className="relative desktop">
-              <button
+              {/* <button
                 aria-expanded={menu === "frames"}
                 onClick={() => setMenu(menu ? "" : "frames")}
               >
                 Eyewear <ChevronDown size={16} />
-              </button>
+              </button> */}
               {menu === "frames" && <div className="dropdown">{links}</div>}
             </div>
-            <button className="mobile" onClick={() => show(collection)}>
+            {/* <button className="mobile" onClick={() => show(collection)}>
               Eyewear
+            </button> */}
+            <button
+              onClick={() => {
+                setMenu("");
+                location.hash = "care";
+              }}
+            >
+              EyeSmart Community
             </button>
             <button
               onClick={() => {
@@ -111,7 +112,15 @@ export default function Home() {
                 location.hash = "care";
               }}
             >
-              Eye Care
+              EyeSmart Campus
+            </button>
+               <button
+              onClick={() => {
+                setMenu("");
+                location.hash = "about";
+              }}
+            >
+              EyeSmart Workforce
             </button>
           </nav>
           <button className="book" onClick={() => show(booking)}>
