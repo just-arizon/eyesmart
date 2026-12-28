@@ -153,13 +153,37 @@ section h2 {
   color: #d4edc4;
 }
 .visit button {
-  background: #dcf2cc;
-  color: #0d3252;
-  padding: 16px 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  padding: 18px 38px;
+  border: 2px solid white;
+  border-radius: 999px;
+  font-weight: 550;
+  color: white;
   white-space: nowrap;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
-.visit button:hover {
+.visit button:nth-of-type(1) {
+  background: #acd044;
+}
+
+/* Second button: outline */
+.visit button:nth-of-type(2) {
+  background: transparent;
+}
+
+.visit button:hover,
+.visit button:focus-visible {
   background: white;
+  color: #0d3252;
+}
+@media (max-width: 800px) {
+  .visit button {
+    gap: 16px;
+    padding: 16px 24px;
+  }
 }
 footer {
   padding-block: 50px 24px;

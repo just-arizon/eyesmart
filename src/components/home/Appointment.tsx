@@ -8,15 +8,29 @@ export default function Appointment({ plan }: { plan: () => void }) {
       <Eye aria-hidden="true" strokeWidth={0.6} />
       <div>
         <span className="label">Your appointment</span>
-        <h2>Ready for an eye exam?</h2>
+        <h2>Bring eye care to your community.</h2>
+        <motion.p {...reveal(0.14)}>
+       Host a screening at your school or workplace, or help fund an outreach.
+      </motion.p>
       </div>
-      <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.97 }}
-        onClick={plan}
-      >
-        Plan your visit <ArrowUpRight />
-      </motion.button>
+
+      <div className="lg:flex lg:gap-3 grid gap-4">
+        <motion.button
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.97 }}
+          onClick={plan}
+          className=""
+        >
+         Partner With Us <ArrowUpRight />
+        </motion.button>
+        <motion.button
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.97 }}
+          onClick={plan}
+        >
+         Request An Outreach <ArrowUpRight />
+        </motion.button>
+      </div>
     </motion.section>
   );
 }

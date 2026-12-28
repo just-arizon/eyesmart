@@ -7,6 +7,7 @@ import ImpactPhoto from "./ImpactPhoto";
 import { stories } from "./impactData";
 import css from "./OurImpact.module.css";
 import { motion } from "framer-motion";
+import { reveal } from "../motion";
 
 export default function OurImpact() {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -15,19 +16,23 @@ export default function OurImpact() {
   return (
     <section className={css.impact} id="impact" aria-labelledby="impact-title">
       <div className={css.heading}>
-        <span className="label">Our impact</span>
+        <motion.span {...reveal()} className="label">
+          Our impact
+        </motion.span>
 
-        <h2 id="impact-title">What changes when you see clearly?</h2>
+        <motion.h2 {...reveal(0.08)} id="impact-title">
+          What changes when you see clearly?
+        </motion.h2>
 
-        <p className="text-right p-0">
+        <motion.p {...reveal(0.16)} className="text-right p-0">
           For a student, it can mean reading the board from the back row. For a
           tailor, it can mean following a fine seam without straining to see the
           stitches. Our programmes connect the results of an eye check to
           everyday needs, from a prescription for close work to advice on
           protecting eyes on the job.
-        </p>
+        </motion.p>
       </div>
-      <div className={css.gallery}>
+      <motion.div {...reveal(0.2)} className={css.gallery}>
         <ImpactLine />
         {stories.map((story, i) => (
           <ImpactPhoto
@@ -39,8 +44,11 @@ export default function OurImpact() {
             }}
           />
         ))}
-      </div>
-      <button
+      </motion.div>
+      <motion.button
+        {...reveal(0.24)}
+        whileHover={{ scale: 1.025 }}
+        whileTap={{ scale: 0.98 }}
         className={css.read}
         onClick={() => {
           select(2);
@@ -48,7 +56,7 @@ export default function OurImpact() {
         }}
       >
         Support An Outreach <ArrowRight size={20} />
-      </button>
+      </motion.button>
       <dialog
         className={css.modal}
         ref={dialog}

@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+
+import { ArrowRight, ArrowUpRight, } from "lucide-react";
 import FrameMorph from "./FrameMorph";
 import "../../app/animations.css";
 
@@ -42,7 +43,7 @@ export default function Hero() {
               location.hash = "frames";
             }}
           >
-            Partner With Us <ArrowRight size={21} />
+            Partner With Us  <ArrowUpRight size={19} />
           </button>
         </div>
       </div>
