@@ -7,12 +7,13 @@ export default function About() {
     <section className="story" id="about">
       <motion.div {...reveal()}>
         <span className="label">About EyeSmart</span>
-        <h2>From your eye exam to your favourite pair.</h2>
+        <h2>Can every child see the board?</h2>
       </motion.div>
       <motion.p {...reveal(0.14)}>
-        EyeSmart Vision Foundation brings an eye clinic and an optical store
-        together in Nigeria. Meet with an optometrist, understand your
-        prescription and try on frames in the same visit.
+        A student may read a book easily and still struggle to follow a lesson
+        from the back row. An eye check can help find out why. EyeSmart Vision
+        Foundation is a Nigerian non-governmental organisation. We help people
+        recognise vision changes, get screened and access prescription glasses.
       </motion.p>
     </section>
   );

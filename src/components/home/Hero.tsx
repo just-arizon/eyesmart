@@ -28,7 +28,7 @@ export default function Hero() {
           We bring eye care to schools, communities and workplaces across Nigeria.
         </p>
 
-        <div className="flex gap-3">
+        <div className="lg:flex lg:gap-3 grid gap-3">
           <button
             onClick={() => {
               location.hash = "frames";

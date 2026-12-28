@@ -6,6 +6,8 @@ import ImpactLine from "./ImpactLine";
 import ImpactPhoto from "./ImpactPhoto";
 import { stories } from "./impactData";
 import css from "./OurImpact.module.css";
+import { motion } from "framer-motion";
+
 export default function OurImpact() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [selected, select] = useState(2);
@@ -13,12 +15,18 @@ export default function OurImpact() {
   return (
     <section className={css.impact} id="impact" aria-labelledby="impact-title">
       <div className={css.heading}>
-  <span className="label">Our impact</span>
+        <span className="label">Our impact</span>
 
-  <h2 id="impact-title">
-    Every eye has a story.
-  </h2>
-</div>
+        <h2 id="impact-title">What changes when you see clearly?</h2>
+
+        <p className="text-right p-0">
+          For a student, it can mean reading the board from the back row. For a
+          tailor, it can mean following a fine seam without straining to see the
+          stitches. Our programmes connect the results of an eye check to
+          everyday needs, from a prescription for close work to advice on
+          protecting eyes on the job.
+        </p>
+      </div>
       <div className={css.gallery}>
         <ImpactLine />
         {stories.map((story, i) => (
@@ -32,9 +40,6 @@ export default function OurImpact() {
           />
         ))}
       </div>
-      <p className={css.caption}>
-        Reading the board. Threading a needle. Finding frames that feel right.
-      </p>
       <button
         className={css.read}
         onClick={() => {
@@ -42,7 +47,7 @@ export default function OurImpact() {
           dialog.current?.showModal();
         }}
       >
-        Explore the stories <ArrowRight size={20} />
+        Support An Outreach <ArrowRight size={20} />
       </button>
       <dialog
         className={css.modal}

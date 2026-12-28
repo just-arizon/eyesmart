@@ -363,3 +363,10 @@
     stroke-dasharray: none !important;
   }
 }
+/* The heading already provides the section gutter. */
+.impact .heading > p {
+  padding-inline: 0;
+  margin: 1rem 0 0 auto;
+  max-width: 65ch;
+  text-align: right;
+}
