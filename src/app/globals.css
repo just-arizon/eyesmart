@@ -288,3 +288,42 @@ summary {
     transition: none;
   }
 }
+
+/* Match the photo's cover sizing and focal point, including tall crops. */
+.frame-window {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  pointer-events: none;
+}
+.frame-window svg {
+  position: absolute;
+  width: max(100cqw, 200cqh);
+  max-width: none;
+  left: 70%;
+  top: 32%;
+  transform: translate(-70%, -32%);
+}
+.hero .frame-toggle {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  right: 18px;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+  background: #071d2b99;
+  border: 1px solid #ffffff80;
+  border-radius: 50%;
+}
+@media (max-width: 700px) {
+  .frame-window svg {
+    left: 74%;
+    top: 50%;
+    transform: translate(-74%, -50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame-window, .hero .frame-toggle { display: none; }
+}
