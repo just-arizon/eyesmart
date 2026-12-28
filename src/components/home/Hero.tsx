@@ -25,17 +25,26 @@ export default function Hero() {
         </h1>
 
         <p>
-          Personalised eye care and eyewear that feels like you, all in one
-          place.
+          We bring eye care to schools, communities and workplaces across Nigeria.
         </p>
 
-        <button
-          onClick={() => {
-            location.hash = "frames";
-          }}
-        >
-          Explore Eyewear <ArrowRight size={21} />
-        </button>
+        <div className="flex gap-3">
+          <button
+            onClick={() => {
+              location.hash = "frames";
+            }}
+            className="bg-[#ACD044]"
+          >
+            Explore Our Impact <ArrowRight size={21} />
+          </button>
+          <button
+            onClick={() => {
+              location.hash = "frames";
+            }}
+          >
+            Partner With Us <ArrowRight size={21} />
+          </button>
+        </div>
       </div>
     </section>
   );

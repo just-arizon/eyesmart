@@ -21,7 +21,7 @@ const apertures = [
   "M236 97 C245 76 335 55 349 67 C362 78 362 131 349 142 C333 154 278 170 260 153 C245 139 231 111 236 97 Z"
 ];
 const timing = {
-  dur: "12s", repeatCount: "indefinite", keyTimes: "0;.23;.32;.55;.64;.91;1",
+  dur: "8s", repeatCount: "indefinite", keyTimes: "0;.23;.32;.55;.64;.91;1",
   calcMode: "spline" as const,
   keySplines: Array(6).fill(".4 0 .2 1").join(";"),
 };
@@ -72,14 +72,14 @@ export default function FrameMorph() {
           </g>
         </svg>
       </span>
-      <button type="button" className="frame-toggle" aria-label={paused ? "Play glasses animation" : "Pause glasses animation"}
+      {/* <button type="button" className="frame-toggle" aria-label={paused ? "Play glasses animation" : "Pause glasses animation"}
         onClick={() => {
           if (paused) svg.current?.unpauseAnimations();
           else svg.current?.pauseAnimations();
           setPaused(!paused);
         }}>
         {paused ? <Play size={16}/> : <Pause size={16}/>}
-      </button>
+      </button> */}
     </>
   );
 }

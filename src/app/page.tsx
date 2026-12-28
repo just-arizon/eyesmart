@@ -104,7 +104,7 @@ export default function Home() {
                 location.hash = "care";
               }}
             >
-              EyeSmart Community
+              About
             </button>
             <button
               onClick={() => {
@@ -112,7 +112,7 @@ export default function Home() {
                 location.hash = "care";
               }}
             >
-              EyeSmart Campus
+              Initiatives
             </button>
                <button
               onClick={() => {
@@ -120,11 +120,11 @@ export default function Home() {
                 location.hash = "about";
               }}
             >
-              EyeSmart Workforce
+              Impact
             </button>
           </nav>
           <button className="book" onClick={() => show(booking)}>
-            Book a Session <ArrowUpRight size={19} />
+            Partner With Us <ArrowUpRight size={19} />
           </button>
           <button
             className="toggle"
