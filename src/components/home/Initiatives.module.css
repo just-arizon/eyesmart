@@ -1,0 +1,53 @@
+.section {
+  width: 90%;
+  margin: var(--gap) auto;
+}
+
+.section h2 {
+  margin-bottom: 32px;
+}
+
+.cards {
+  display: flex;
+  gap: 24px;
+}
+
+.card {
+  flex: 1;
+  overflow: hidden;
+  border-radius: 32px;
+  background: #eff5e8;
+  color: #113351;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+.copy {
+  padding: 28px;
+}
+
+.copy h3 {
+  margin: 0 0 12px;
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 600;
+}
+
+.copy p {
+  margin: 0;
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.55;
+}
+
+@media (max-width: 800px) {
+  .cards {
+    display: grid;
+    gap: 20px;
+  }
+}
