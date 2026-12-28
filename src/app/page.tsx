@@ -17,6 +17,7 @@ import { useState, useRef } from "react";
 
 import EyeLogo from "../components/EyeLogo";
 import Sections, { Frame, type Panel } from "./sections";
+import VisionMission from "../components/home/VisionMission";
 
 const categories = [
   {
@@ -137,6 +138,7 @@ export default function Home() {
         </header>
         <Hero />
         <CategoryStrip categories={categories} show={show} />
+        <VisionMission />
         <Sections show={show} plan={() => show(booking)} />
         <dialog
           ref={dialog}

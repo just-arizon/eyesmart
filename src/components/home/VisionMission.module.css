@@ -1,0 +1,48 @@
+.section {
+  display: flex;
+  gap: 32px;
+  width: 90%;
+  margin: var(--gap) auto;
+}
+
+.card {
+  flex: 1;
+  border-radius: 44px;
+  padding: clamp(36px, 4.5vw, 66px);
+}
+
+.card h2 {
+  margin: 0 0 24px;
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.card p {
+  margin: 0;
+  font-size: clamp(17px, 1.7vw, 25px);
+  line-height: 1.5;
+}
+
+.dark {
+  background: #113351;
+  color: white;
+}
+
+.light {
+  background: #eff5e8;
+  color: #113351;
+}
+
+@media (max-width: 800px) {
+  .section {
+    display: grid;
+    gap: 20px;
+  }
+
+  .card {
+    border-radius: 28px;
+    padding: 36px 28px;
+  }
+}
