@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { reveal } from "./motion";
 import { ArrowUp } from "lucide-react";
 import { FaInstagram, FaTiktok, FaXTwitter, FaYoutube } from "react-icons/fa6";
-import EyeLogo from "../EyeLogo";
+import Image from "next/image";
 import css from "../../styles/modules/Footer.module.css";
 
 // Replace with your real contact details and profile links
@@ -51,8 +51,12 @@ export default function Footer() {
       <div className={css.grid}>
         <div>
           <div className={css.brand}>
-            <EyeLogo />
-            <strong>EyeSmart</strong>
+            <Image
+              src="/EyeSmartLogo.svg"
+              alt="EyeSmart Vision Foundation"
+              width={90}
+              height={40}
+            />
           </div>
           <p>The smart way to better sight.</p>
           <div className={css.socials}>
@@ -78,7 +82,7 @@ export default function Footer() {
 ))}
       </div>
 
-      <a className={css.top} href="#home" aria-label="Back to top">
+      <a className={css.top} href="/#home" aria-label="Back to top">
         <ArrowUp />
       </a>
     </motion.footer>
