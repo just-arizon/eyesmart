@@ -36,7 +36,7 @@ export default function Hero() {
             }}
             className="bg-[#ACD044]"
           >
-            Explore Our Impact <ArrowRight size={21} />
+            Get Eye Care <ArrowRight size={21} />
           </button>
           <button
             onClick={() => {

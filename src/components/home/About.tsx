@@ -8,12 +8,9 @@ export default function About() {
       <motion.div {...reveal()}>
         <span className="label">About EyeSmart</span>
         <div>
- <h2>Can every child see the board?</h2>
+ <h2>Clear vision should not be a privilege.</h2>
  <motion.p {...reveal(0.14)}>
-        A student may read a book easily and still struggle to follow a lesson
-        from the back row. An eye check can help find out why. EyeSmart Vision
-        Foundation is a Nigerian non-governmental organisation. We help people
-        recognise vision changes, get screened and access prescription glasses.
+        EyeSmart Vision Foundation is a Nigerian non-governmental organisation working to improve access to quality eye care. We help people access prescription glasses and cataract surgery so they can learn, work and live more independently.
       </motion.p>
         </div>
        

@@ -115,7 +115,7 @@ export default function Home() {
                 location.hash = "care";
               }}
             >
-              Initiatives
+              Our Programmes
             </button>
                <button
               onClick={() => {
@@ -123,11 +123,11 @@ export default function Home() {
                 location.hash = "about";
               }}
             >
-              Impact
+              Our Impact
             </button>
           </nav>
           <button className="book" onClick={() => show(booking)}>
-            Partner With Us <ArrowUpRight size={19} />
+            Get Eye Care <ArrowUpRight size={19} />
           </button>
           <button
             className="toggle"

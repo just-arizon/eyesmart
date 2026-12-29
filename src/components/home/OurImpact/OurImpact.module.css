@@ -150,10 +150,11 @@
 
 .read {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items:end;
+  justify-content: flex-end;
   gap: 10px;
-  margin: 16px auto 0;
+    width: fit-content;
+  margin: 16px 5% 0 auto;
   padding: 8px 0;
   font-weight: 550;
   color: #0d3252;
@@ -363,10 +364,42 @@
     stroke-dasharray: none !important;
   }
 }
-/* The heading already provides the section gutter. */
+/* ==========================================
+   HEADING: MATCHES ABOUT, RIGHT-ALIGNED
+   ========================================== */
+
+/* Same outer spacing as .story */
+.impact {
+  margin: var(--gap) auto;
+  padding: 0;
+}
+
+.impact .heading {
+  padding: 0 5%;
+  text-align: right;
+}
+
+.impact .heading > span {
+  justify-content: flex-end;
+}
+
+.impact .heading h2 {
+  max-width: 16ch;
+  margin-left: auto;
+  font-size: clamp(36px, 4vw, 76px);
+  font-weight: 500;
+  letter-spacing: -0.044em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
 .impact .heading > p {
-  padding-inline: 0;
-  margin: 1rem 0 0 auto;
-  max-width: 65ch;
+  max-width: 48ch;
+  margin-left: auto;
+  margin-top: 1em;
+  padding: 0;
+  font-size: clamp(17px, 1.4vw, 23px);
+  line-height: 1.55;
+  color: #465f72;
   text-align: right;
 }

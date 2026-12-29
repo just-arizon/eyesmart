@@ -25,11 +25,7 @@ export default function OurImpact() {
         </motion.h2>
 
         <motion.p {...reveal(0.16)} className="text-right p-0">
-          For a student, it can mean reading the board from the back row. For a
-          tailor, it can mean following a fine seam without straining to see the
-          stitches. Our programmes connect the results of an eye check to
-          everyday needs, from a prescription for close work to advice on
-          protecting eyes on the job.
+          For a child, it's seeing the classroom board. For a tailor, it's threading a needle. For an older adult, it's recognising familiar faces. Better vision creates opportunities to learn, work and live independently.
         </motion.p>
       </div>
       <motion.div {...reveal(0.2)} className={css.gallery}>
@@ -55,7 +51,8 @@ export default function OurImpact() {
           dialog.current?.showModal();
         }}
       >
-        Support An Outreach <ArrowRight size={20} />
+         <ArrowRight size={20} />
+        Support An Outreach
       </motion.button>
       <dialog
         className={css.modal}
