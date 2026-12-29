@@ -1,6 +1,5 @@
 "use client";
 import "./sections.css";
-import About from "../components/home/About";
 import OurImpact from "../components/home/OurImpact/OurImpact";
 import EyeCare from "../components/home/EyeCare";
 import FeaturedEyewear from "../components/home/FeaturedEyewear";
@@ -18,12 +17,9 @@ export default function Sections({
 }) {
   return (
     <>
-      <About />
-      <OurImpact />
-      <EyeCare />
       <FeaturedEyewear show={show} />
       <Appointment plan={plan} />
-      <Footer />
+     
     </>
   );
 }

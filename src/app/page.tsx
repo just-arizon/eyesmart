@@ -21,6 +21,12 @@ import VisionMission from "../components/home/VisionMission";
 import Initiatives from "../components/home/Initiatives";
 import Socials from "../components/home/Socials";
 import WhatWeDo from "../components/home/WhatWeDo";
+import ImpactStats from "../components/home/ImpactStats";
+import About from "../components/home/About";
+import Footer from "../components/home/Footer";
+import OurImpact from "../components/home/OurImpact/OurImpact";
+import Appointment from "../components/home/Appointment";
+import EyeCare from "../components/home/EyeCare";
 
 const categories = [
   {
@@ -142,9 +148,13 @@ export default function Home() {
         <Hero />
         <CategoryStrip categories={categories} show={show} />
         <VisionMission />
+        <About />
+        <OurImpact />
         <Initiatives />
         <Socials />
         <WhatWeDo />
+        <ImpactStats/>
+        <EyeCare />
         <Sections show={show} plan={() => show(booking)} />
         <dialog
           ref={dialog}
@@ -183,6 +193,7 @@ export default function Home() {
           </article>
         </dialog>
       </main>
+      <Footer />
     </MotionConfig>
   );
 }
