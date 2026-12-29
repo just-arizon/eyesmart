@@ -5,7 +5,7 @@ import Image from "next/image";
 import ImpactLine from "./ImpactLine";
 import ImpactPhoto from "./ImpactPhoto";
 import { stories } from "./impactData";
-import css from "./OurImpact.module.css";
+import css from "../../../styles/modules/OurImpact.module.css";
 import { motion } from "framer-motion";
 import { reveal } from "../motion";
 

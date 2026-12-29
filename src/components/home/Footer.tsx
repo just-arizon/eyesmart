@@ -4,7 +4,7 @@ import { reveal } from "./motion";
 import { ArrowUp } from "lucide-react";
 import { FaInstagram, FaTiktok, FaXTwitter, FaYoutube } from "react-icons/fa6";
 import EyeLogo from "../EyeLogo";
-import css from "./Footer.module.css";
+import css from "../../styles/modules/Footer.module.css";
 
 // Replace with your real contact details and profile links
 const WHATSAPP = "https://wa.me/234XXXXXXXXXX";

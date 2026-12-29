@@ -5,7 +5,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { useRef } from "react";
-import css from "./OurImpact.module.css";
+import css from "../../../styles/modules/OurImpact.module.css";
 export default function ImpactLine() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({

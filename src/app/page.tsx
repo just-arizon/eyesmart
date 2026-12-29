@@ -20,6 +20,7 @@ import Sections, { Frame, type Panel } from "./sections";
 import VisionMission from "../components/home/VisionMission";
 import Initiatives from "../components/home/Initiatives";
 import Socials from "../components/home/Socials";
+import WhatWeDo from "../components/home/WhatWeDo";
 
 const categories = [
   {
@@ -143,6 +144,7 @@ export default function Home() {
         <VisionMission />
         <Initiatives />
         <Socials />
+        <WhatWeDo />
         <Sections show={show} plan={() => show(booking)} />
         <dialog
           ref={dialog}

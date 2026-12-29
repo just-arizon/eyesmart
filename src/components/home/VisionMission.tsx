@@ -1,6 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
-import css from "./VisionMission.module.css";
+import css from "../../styles/modules/VisionMission.module.css";
 
 const cards = [
   {

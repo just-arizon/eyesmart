@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import css from "./Initiatives.module.css";
+import css from "../../styles/modules/Initiatives.module.css";
 
 const initiatives = [
   {
@@ -17,7 +17,7 @@ const initiatives = [
     alt: "An optometrist screening a community member",
   },
   {
-    title: "EyeSmart WorkforceWorkplace vision",
+    title: "EyeSmart Workforce vision",
     text: "We help teams spot vision problems and choose eye protection for the work they do.",
     image: "/initiative-workplace.webp",
     alt: "A tailor wearing glasses while sewing",

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { stories } from "./impactData";
-import css from "./OurImpact.module.css";
+import css from "../../../styles/modules/OurImpact.module.css";
 
 export default function ImpactPhoto({
   index,

@@ -1,5 +1,5 @@
 import { FaInstagram, FaTiktok, FaXTwitter, FaYoutube } from "react-icons/fa6";
-import css from "./Socials.module.css";
+import css from "../../styles/modules/Socials.module.css";
 
 // Add your real profile links and follower counts, e.g. count: "1.2K"
 const socials = [
