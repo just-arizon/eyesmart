@@ -1,12 +1,14 @@
 "use client";
 
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 import { ArrowRight, ArrowUpRight, } from "lucide-react";
 import FrameMorph from "./FrameMorph";
 import "../../app/animations.css";
 
 export default function Hero() {
+  const router = useRouter();
   return (
        <section className="hero relative overflow-hidden flex items-end text-white">
       <Image
@@ -32,7 +34,9 @@ export default function Hero() {
         <div className="lg:flex lg:gap-3 grid gap-3">
           <button
             onClick={() => {
-              location.hash = "frames";
+              document.getElementById("get-eye-care")?.scrollIntoView({
+                behavior: "smooth",
+              });
             }}
             className="bg-[#ACD044]"
           >
@@ -40,7 +44,7 @@ export default function Hero() {
           </button>
           <button
             onClick={() => {
-              location.hash = "frames";
+              router.push("/partnerships");
             }}
           >
             Partner With Us  <ArrowUpRight size={19} />

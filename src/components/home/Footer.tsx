@@ -22,17 +22,17 @@ const columns = [
   {
     title: "Foundation",
     links: [
-      { label: "About Us", href: "#about" },
-      { label: "Our Impact", href: "#impact" },
-      { label: "Partnerships", href: "#partnerships" },
+      { label: "About Us", href: "/#about" },
+      { label: "Our Impact", href: "/#impact" },
+      { label: "Partnerships", href: "/partnerships" },
     ],
   },
   {
     title: "Programmes",
     links: [
-      { label: "EyeSmart Campus", href: "#initiatives" },
-      { label: "Community Care", href: "#initiatives" },
-      { label: "Workforce", href: "#initiatives" },
+      { label: "EyeSmart Campus", href: "/programmes#initiatives" },
+      { label: "Community Care", href: "/programmes#initiatives" },
+      { label: "Workforce", href: "/programmes#initiatives" },
     ],
   },
   {

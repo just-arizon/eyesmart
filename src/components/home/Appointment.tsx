@@ -2,7 +2,9 @@
 import { motion } from "framer-motion";
 import { reveal } from "./motion";
 import { Eye, ArrowUpRight } from "lucide-react";
+import { useRouter } from "next/navigation";
 export default function Appointment({ plan }: { plan: () => void }) {
+  const router = useRouter();
   return (
     <motion.section {...reveal()} className="visit">
       <Eye aria-hidden="true" strokeWidth={0.6} />
@@ -18,7 +20,9 @@ export default function Appointment({ plan }: { plan: () => void }) {
         <motion.button
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.97 }}
-          onClick={plan}
+          onClick={() => {
+              router.push("/partnerships")}
+          }
           className=""
         >
          Partner With Us <ArrowUpRight />
