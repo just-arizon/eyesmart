@@ -79,14 +79,14 @@ export default function Home() {
         {/* <VisionMission /> */}
         {/* <About /> */}
         {/* <OurImpact /> */}
-        {/* <Initiatives /> */}
+        <Initiatives />
         {/* <Socials /> */}
         {/* <WhatWeDo /> */}
         {/* <ImpactStats/> */}
         {/* <EyeCare /> */}
         {/* <GetEyeCare /> */}
         {/* <Partnership /> */}
-        <Sections show={show} plan={() => show(booking)} />
+        {/* <Sections show={show} plan={() => show(booking)} /> */}
         <dialog
           ref={dialog}
           aria-labelledby="title"
