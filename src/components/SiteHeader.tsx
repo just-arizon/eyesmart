@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import css from "../styles/modules/SiteHeader.module.css";
@@ -109,7 +108,11 @@ export default function SiteHeader({ onGetEyeCare }: { onGetEyeCare?: () => void
   return (
     <header ref={ref} className={`${css.header} ${headerHidden ? css.hidden : ""}`}>
       <Link className={css.brand} href="/" onClick={close}>
-        <Image src="/EyeSmartLogo.svg" alt="EyeSmart Vision Foundation" width={90} height={40} priority />
+        <img className={css.brandLogo} src="/EyeSmartLogo.svg" alt="" width="90" height="40" />
+        <span className={css.brandCopy}>
+          <strong className={css.brandName}>Smart Vision</strong>
+          <span className={css.brandTagline}>Smarter way to better sight.</span>
+        </span>
       </Link>
 
       <nav id="main-nav" className={`${css.nav} ${menuOpen ? css.open : ""}`} aria-label="Main">
@@ -129,7 +132,12 @@ export default function SiteHeader({ onGetEyeCare }: { onGetEyeCare?: () => void
             const open = openGroup === group.label;
             const id = `menu-${group.label.replace(/\s+/g, "-").toLowerCase()}`;
             return (
-              <li key={group.label} className={css.group}>
+              <li
+                key={group.label}
+                className={css.group}
+                onMouseEnter={() => setOpenGroup(group.label)}
+                onMouseLeave={() => setOpenGroup(null)}
+              >
                 <button
                   type="button"
                   className={css.item}

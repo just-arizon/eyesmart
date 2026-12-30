@@ -1,26 +1,105 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Great_Vibes } from "next/font/google";
-import { MotionConfig, motion } from "framer-motion";
+import { MotionConfig, motion, useReducedMotion } from "framer-motion";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import css from "../../styles/modules/Hero.module.css";
 
 const script = Great_Vibes({ subsets: ["latin"], weight: "400" });
 
-// Ordered left to right; the middle card sits in front
-const cards = [
-  { image: "/hero-1.webp", alt: "An older adult wearing glasses", x: -1.7, drop: 100, rotate: -10, z: 1 },
-  { image: "/hero-2.webp", alt: "A worker wearing glasses", x: -0.9, drop: 60, rotate: -5, z: 2 },
-  { image: "/hero-3.webp", alt: "A student wearing glasses", x: 0, drop: 30, rotate: 0, z: 3 },
-  { image: "/hero-4.webp", alt: "A trader wearing glasses", x: 0.9, drop: 60, rotate: 5, z: 2 },
-  { image: "/hero-5.webp", alt: "A driver wearing glasses", x: 1.7, drop: 100, rotate: 10, z: 1 },
+const slides = [
+  { image: "https://img.magnific.com/free-photo/beauti-american-african-adult-afro_1303-1375.jpg?semt=ais_hybrid&w=740&q=80", alt: "An older adult wearing glasses" },
+  { image: "https://i.pinimg.com/1200x/91/85/ee/9185ee6bce07df04e4bb96782d10af92.jpg", alt: "A worker wearing glasses" },
+  { image: "https://i.pinimg.com/1200x/68/60/49/68604956e87b59b4954f3aaeb070ee0c.jpg", alt: "A student wearing glasses" },
+  { image: "https://i.pinimg.com/736x/11/2a/4c/112a4c8f46fb08717c9f55a2aeaa70af.jpg", alt: "A student wearing glasses" },
+
 ];
 
 export default function Hero() {
+  const [index, setIndex] = useState(1);
+  const [paused, setPaused] = useState(false);
+  const [trackTransition, setTrackTransition] = useState(true);
+  const track = useRef<HTMLDivElement>(null);
+  const startX = useRef<number | null>(null);
+  const reduce = useReducedMotion();
+  const extendedSlides = [slides[slides.length - 1], ...slides, slides[0]];
+
+  function go(direction: -1 | 1) {
+    setIndex((current) => {
+      const logical = current === 0 ? slides.length : current > slides.length ? 1 : current;
+      if (reduce) {
+        return ((logical - 1 + direction + slides.length) % slides.length) + 1;
+      }
+      if (direction > 0) return logical === slides.length ? slides.length + 1 : logical + 1;
+      return logical === 1 ? 0 : logical - 1;
+    });
+  }
+
+  useLayoutEffect(() => {
+    if (trackTransition) return;
+    const element = track.current;
+    if (!element) return;
+    void element.offsetWidth;
+    const frame = requestAnimationFrame(() => setTrackTransition(true));
+    return () => cancelAnimationFrame(frame);
+  }, [trackTransition]);
+
+  useEffect(() => {
+    if (paused || reduce) return;
+    const timer = setInterval(() => {
+      setIndex((current) => {
+        const logical = current > slides.length ? 1 : current;
+        return logical + 1;
+      });
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [paused, reduce]);
+
+  function finishTransition() {
+    if (index === 0 || index === slides.length + 1) {
+      setTrackTransition(false);
+      setIndex(index === 0 ? slides.length : 1);
+    }
+  }
+
+  const selectedIndex = index === 0 ? slides.length - 1 : index > slides.length ? 0 : index - 1;
+
   return (
     <MotionConfig reducedMotion="user">
-      <section className={css.section} aria-labelledby="hero-title">
+      <section
+        className={css.section}
+        aria-labelledby="hero-title"
+        aria-roledescription="carousel"
+        onPointerDown={(e) => (startX.current = e.clientX)}
+        onPointerUp={(e) => {
+          if (startX.current === null) return;
+          const delta = e.clientX - startX.current;
+          if (Math.abs(delta) > 50) go(delta < 0 ? 1 : -1);
+          startX.current = null;
+        }}
+      >
+        <div
+          ref={track}
+          className={`${css.track} ${trackTransition ? "" : css.snap}`}
+          style={{ transform: `translateX(-${index * 100}%)` }}
+          onTransitionEnd={finishTransition}
+        >
+          {extendedSlides.map((slide, i) => (
+            <div key={`${i}-${slide.image}`} className={css.slide} aria-hidden={i !== index}>
+              <Image
+                src={slide.image}
+                alt={slide.alt}
+                fill
+                priority={i === 1}
+                unoptimized
+                draggable={false}
+              />
+            </div>
+          ))}
+        </div>
+
         <motion.div
           className={css.copy}
           initial={{ opacity: 0, y: 24 }}
@@ -29,9 +108,10 @@ export default function Hero() {
         >
           <h1 id="hero-title" className={css.heading} aria-label="See Better. Live Brighter.">
             <span aria-hidden="true">
-              See Better.
+              There's a smarter way.
               <br />
-              <span className={`${script.className} ${css.initial}`}>L</span>ive Brighter.
+              {/* <span className={`${script.className} ${css.initial}`}>L</span> */}
+              To better sight..
             </span>
           </h1>
           <p className={css.lead}>
@@ -39,20 +119,30 @@ export default function Hero() {
           </p>
         </motion.div>
 
-        <div className={css.stage}>
-          {cards.map((card, index) => (
-            <motion.div
-              key={card.image}
-              className={css.card}
-              style={{ "--x": card.x, "--drop": `${card.drop}px`, zIndex: card.z } as CSSProperties}
-              initial={{ opacity: 0, y: 120, rotate: 0 }}
-              animate={{ opacity: 1, y: 0, rotate: card.rotate }}
-              transition={{ duration: 0.8, delay: 0.25 + index * 0.08, ease: "easeOut" }}
-              whileHover={{ y: -18, transition: { duration: 0.2 } }}
-            >
-              <Image src={card.image} alt={card.alt} fill priority unoptimized />
-            </motion.div>
+        <div className={css.controls}>
+          <button type="button" aria-label="Previous slide" onClick={() => go(-1)}>
+            <ChevronLeft size={20} />
+          </button>
+          {slides.map((slide, i) => (
+            <button
+              key={slide.image}
+              type="button"
+              className={css.dot}
+              aria-label={`Show slide ${i + 1}`}
+              aria-current={i === selectedIndex}
+              onClick={() => setIndex(i + 1)}
+            />
           ))}
+          <button type="button" aria-label="Next slide" onClick={() => go(1)}>
+            <ChevronRight size={20} />
+          </button>
+          <button
+            type="button"
+            aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+            onClick={() => setPaused((p) => !p)}
+          >
+            {paused ? <Play size={18} /> : <Pause size={18} />}
+          </button>
         </div>
       </section>
     </MotionConfig>

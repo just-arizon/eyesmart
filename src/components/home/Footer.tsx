@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 import { reveal } from "./motion";
 import { ArrowUp } from "lucide-react";
 import { FaInstagram, FaTiktok, FaXTwitter, FaYoutube } from "react-icons/fa6";
-import Image from "next/image";
 import css from "../../styles/modules/Footer.module.css";
 
 // Replace with your real contact details and profile links
@@ -51,14 +50,12 @@ export default function Footer() {
       <div className={css.grid}>
         <div>
           <div className={css.brand}>
-            <Image
-              src="/EyeSmartLogo.svg"
-              alt="EyeSmart Vision Foundation"
-              width={90}
-              height={40}
-            />
+            <img className={css.brandLogo} src="/EyeSmartLogo.svg" alt="" width="90" height="40" />
+            <span className={css.brandCopy}>
+              <strong className={css.brandName}>Smart Vision</strong>
+              <span className={css.brandTagline}>Smarter way to better sight.</span>
+            </span>
           </div>
-          <p>The smart way to better sight.</p>
           <div className={css.socials}>
             {socials.map(({ name, href, icon: Icon }) => (
               <a key={name} href={href} aria-label={name} target="_blank" rel="noopener noreferrer">

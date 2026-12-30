@@ -13,8 +13,18 @@
 }
 
 .hidden:not(:focus-within) { transform: translateY(-100%); }
-.brand { justify-self: start; }
-.brand img { display: block; width: auto; height: 52px; }
+.brand {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+.brandLogo { display: block; width: 90px; height: 40px; object-fit: contain; }
+.brandCopy { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; line-height: 1.1; }
+.brandName { font-size: clamp(18px, 1.55vw, 25px); font-weight: 650; letter-spacing: -0.035em; white-space: nowrap; }
+.brandTagline { color: var(--color-text); font-size: clamp(9px, 0.78vw, 12px); font-weight: 400; white-space: nowrap; }
 .nav { justify-self: center; }
 
 .list {
@@ -47,7 +57,7 @@
 
 .dropdown {
   position: absolute;
-  top: calc(100% + 12px);
+  top: 100%;
   left: 0;
   min-width: 230px;
   margin: 0;
@@ -97,8 +107,10 @@
   }
   .actions { display: none; }
 
-  .brand { min-width: 0; }
-  .brand img { height: 44px; }
+  .brand { min-width: 0; gap: 7px; }
+  .brandLogo { width: 72px; height: 32px; }
+  .brandName { font-size: 17px; }
+  .brandTagline { font-size: 9px; }
 
   .toggle {
     display: grid;
