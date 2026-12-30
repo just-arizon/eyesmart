@@ -76,13 +76,13 @@ export default function Home() {
         <SiteHeader onGetEyeCare={() => show(booking)} />
         <Hero />
         {/* <CategoryStrip categories={categories} show={show} /> */}
-        <VisionMission />
+        {/* <VisionMission /> */}
         {/* <About /> */}
         {/* <OurImpact /> */}
         {/* <Initiatives /> */}
         {/* <Socials /> */}
         {/* <WhatWeDo /> */}
-        <ImpactStats/>
+        {/* <ImpactStats/> */}
         {/* <EyeCare /> */}
         {/* <GetEyeCare /> */}
         {/* <Partnership /> */}

@@ -106,12 +106,12 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
         >
-          <h1 id="hero-title" className={css.heading} aria-label="See Better. Live Brighter.">
+          <h1 id="hero-title" className={css.heading} aria-label="See Better. To better sight.">
             <span aria-hidden="true">
               There's a smarter way.
               <br />
               {/* <span className={`${script.className} ${css.initial}`}>L</span> */}
-              To better sight..
+              To better sight.
             </span>
           </h1>
           <p className={css.lead}>

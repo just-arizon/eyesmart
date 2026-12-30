@@ -10,23 +10,23 @@ const groups = [
   {
     label: "Our Work",
     links: [
-      { label: "All programmes", href: "/programmes" },
       { label: "What we do", href: "/#what-we-do" },
-      { label: "Initiatives", href: "/#initiatives" },
     ],
   },
   {
     label: "Impact",
     links: [
-      { label: "Stories", href: "/#impact" },
-      { label: "Impact in numbers", href: "/#impact-stats" },
+      { label: "Research & Evidence", href: "/#impact" },
+     
     ],
   },
   {
     label: "About Us",
     links: [
-      { label: "Who we are", href: "/#about" },
-      { label: "Vision and mission", href: "/#vision-mission" },
+      { label: "Our Story", href: "/#about" },
+      { label: "Where We Work", href: "/#vision-mission" },
+      { label: "Join Our Team", href: "/#vision-mission" },
+      { label: "Blog", href: "/#vision-mission" },
     ],
   },
 ];
@@ -91,17 +91,17 @@ export default function SiteHeader({ onGetEyeCare }: { onGetEyeCare?: () => void
         onGetEyeCare();
       }}
     >
-      Get Eye Care <ArrowUpRight size={18} />
+      Contact Us <ArrowUpRight size={18} />
     </button>
   ) : (
     <Link className={css.primary} href="/get-eye-care" onClick={close}>
-      Get Eye Care <ArrowUpRight size={18} />
+      Donate <ArrowUpRight size={18} />
     </Link>
   );
 
   const partner = (
     <Link className={css.secondary} href="/partnership" onClick={close}>
-      Partner With Us
+      Donate
     </Link>
   );
 
@@ -135,8 +135,12 @@ export default function SiteHeader({ onGetEyeCare }: { onGetEyeCare?: () => void
               <li
                 key={group.label}
                 className={css.group}
-                onMouseEnter={() => setOpenGroup(group.label)}
-                onMouseLeave={() => setOpenGroup(null)}
+                onPointerEnter={(event) => {
+                  if (event.pointerType === "mouse") setOpenGroup(group.label);
+                }}
+                onPointerLeave={(event) => {
+                  if (event.pointerType === "mouse") setOpenGroup(null);
+                }}
               >
                 <button
                   type="button"
@@ -149,8 +153,8 @@ export default function SiteHeader({ onGetEyeCare }: { onGetEyeCare?: () => void
                   <ChevronDown size={16} aria-hidden="true" />
                 </button>
                 <ul id={id} className={css.dropdown} hidden={!open}>
-                  {group.links.map((link) => (
-                    <li key={link.href}>
+                  {group.links.map((link, index) => (
+                    <li key={`${group.label}-${index}`}>
                       <Link href={link.href} onClick={close}>
                         {link.label}
                       </Link>
