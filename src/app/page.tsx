@@ -75,17 +75,17 @@ export default function Home() {
       <main id="home">
         <SiteHeader onGetEyeCare={() => show(booking)} />
         <Hero />
-        <CategoryStrip categories={categories} show={show} />
+        {/* <CategoryStrip categories={categories} show={show} /> */}
         <VisionMission />
-        <About />
-        <OurImpact />
-        <Initiatives />
-        <Socials />
-        <WhatWeDo />
+        {/* <About /> */}
+        {/* <OurImpact /> */}
+        {/* <Initiatives /> */}
+        {/* <Socials /> */}
+        {/* <WhatWeDo /> */}
         <ImpactStats/>
-        <EyeCare />
-        <GetEyeCare />
-        <Partnership />
+        {/* <EyeCare /> */}
+        {/* <GetEyeCare /> */}
+        {/* <Partnership /> */}
         <Sections show={show} plan={() => show(booking)} />
         <dialog
           ref={dialog}

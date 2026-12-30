@@ -1,84 +1,180 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import css from "../styles/modules/SiteHeader.module.css";
 
+const groups = [
+  {
+    label: "Our Work",
+    links: [
+      { label: "All programmes", href: "/programmes" },
+      { label: "What we do", href: "/#what-we-do" },
+      { label: "Initiatives", href: "/#initiatives" },
+    ],
+  },
+  {
+    label: "Impact",
+    links: [
+      { label: "Stories", href: "/#impact" },
+      { label: "Impact in numbers", href: "/#impact-stats" },
+    ],
+  },
+  {
+    label: "About Us",
+    links: [
+      { label: "Who we are", href: "/#about" },
+      { label: "Vision and mission", href: "/#vision-mission" },
+    ],
+  },
+];
 export default function SiteHeader({ onGetEyeCare }: { onGetEyeCare?: () => void }) {
   const pathname = usePathname();
+  const ref = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [homeTab, setHomeTab] = useState("home");
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const [headerHidden, setHeaderHidden] = useState(false);
+  const busy = menuOpen || openGroup !== null;
 
   useEffect(() => {
-    function syncHomeTab() {
-      const hash = window.location.hash;
-      setHomeTab(hash === "#about" ? "about" : hash === "#impact" ? "impact" : "home");
+    let previousY = window.scrollY;
+    let accumulated = 0;
+
+    function handleScroll() {
+      const currentY = window.scrollY;
+
+      if (currentY <= 80 || busy) {
+        setHeaderHidden(false);
+        accumulated = 0;
+      } else {
+        accumulated += currentY - previousY;
+        if (Math.abs(accumulated) >= 8) {
+          setHeaderHidden(accumulated > 0);
+          accumulated = 0;
+        }
+      }
+      previousY = currentY;
     }
 
-    if (pathname === "/") syncHomeTab();
-    window.addEventListener("hashchange", syncHomeTab);
-    window.addEventListener("popstate", syncHomeTab);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [busy]);
+
+  useEffect(() => {
+    function onPointerDown(e: PointerEvent) {
+      if (!ref.current?.contains(e.target as Node)) close();
+    }
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") close();
+    }
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
     return () => {
-      window.removeEventListener("hashchange", syncHomeTab);
-      window.removeEventListener("popstate", syncHomeTab);
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
     };
-  }, [pathname]);
+  }, []);
 
-  const activeTab = pathname === "/programmes"
-    ? "programmes"
-    : pathname === "/"
-      ? homeTab
-      : "";
-  const homeHref = pathname === "/" ? "#home" : "/#home";
-  const aboutHref = pathname === "/" ? "#about" : "/#about";
-  const impactHref = pathname === "/" ? "#impact" : "/#impact";
-
-  function closeMenu(tab?: string) {
+  function close() {
     setMenuOpen(false);
-    if (tab && pathname === "/") setHomeTab(tab);
+    setOpenGroup(null);
   }
 
+  const eyeCare = onGetEyeCare ? (
+    <button
+      type="button"
+      className={css.primary}
+      onClick={() => {
+        close();
+        onGetEyeCare();
+      }}
+    >
+      Get Eye Care <ArrowUpRight size={18} />
+    </button>
+  ) : (
+    <Link className={css.primary} href="/get-eye-care" onClick={close}>
+      Get Eye Care <ArrowUpRight size={18} />
+    </Link>
+  );
+
+  const partner = (
+    <Link className={css.secondary} href="/partnership" onClick={close}>
+      Partner With Us
+    </Link>
+  );
+
   return (
-    <header className="relative flex items-center justify-between">
-      <Link className="brand flex items-center" href={homeHref} onClick={() => closeMenu("home")}>
-        <Image
-          src="/EyeSmartLogo.svg"
-          alt="EyeSmart Vision Foundation"
-          width={90}
-          height={40}
-          priority
-        />
+    <header ref={ref} className={`${css.header} ${headerHidden ? css.hidden : ""}`}>
+      <Link className={css.brand} href="/" onClick={close}>
+        <Image src="/EyeSmartLogo.svg" alt="EyeSmart Vision Foundation" width={90} height={40} priority />
       </Link>
-      <nav className={menuOpen ? "open" : ""} aria-label="Main">
-        <Link href={homeHref} aria-current={activeTab === "home" ? "page" : undefined} onClick={() => closeMenu("home")}>
-          Home
-        </Link>
-        <Link href={aboutHref} aria-current={activeTab === "about" ? "page" : undefined} onClick={() => closeMenu("about")}>
-          About
-        </Link>
-        <Link href="/programmes" aria-current={activeTab === "programmes" ? "page" : undefined} onClick={() => closeMenu("programmes")}>
-          Our Programmes
-        </Link>
-        <Link href={impactHref} aria-current={activeTab === "impact" ? "page" : undefined} onClick={() => closeMenu("impact")}>
-          Our Impact
-        </Link>
+
+      <nav id="main-nav" className={`${css.nav} ${menuOpen ? css.open : ""}`} aria-label="Main">
+        <ul className={css.list}>
+          <li>
+            <Link
+              className={css.item}
+              href="/"
+              aria-current={pathname === "/" ? "page" : undefined}
+              onClick={close}
+            >
+              Home
+            </Link>
+          </li>
+
+          {groups.map((group) => {
+            const open = openGroup === group.label;
+            const id = `menu-${group.label.replace(/\s+/g, "-").toLowerCase()}`;
+            return (
+              <li key={group.label} className={css.group}>
+                <button
+                  type="button"
+                  className={css.item}
+                  aria-expanded={open}
+                  aria-controls={id}
+                  onClick={() => setOpenGroup(open ? null : group.label)}
+                >
+                  {group.label}
+                  <ChevronDown size={16} aria-hidden="true" />
+                </button>
+                <ul id={id} className={css.dropdown} hidden={!open}>
+                  {group.links.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href} onClick={close}>
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className={css.mobileActions}>
+          {partner}
+          {eyeCare}
+        </div>
       </nav>
-      {onGetEyeCare ? (
-        <button className="book" onClick={onGetEyeCare}>
-          Get Eye Care <ArrowUpRight size={19} />
-        </button>
-      ) : (
-        <Link className="book" href="/#get-eye-care">
-          Get Eye Care <ArrowUpRight size={19} />
-        </Link>
-      )}
+
+      <div className={css.actions}>
+        {partner}
+        {eyeCare}
+      </div>
+
       <button
-        className="toggle"
+        type="button"
+        className={css.toggle}
         aria-label="Menu"
         aria-expanded={menuOpen}
-        onClick={() => setMenuOpen((open) => !open)}
+        aria-controls="main-nav"
+        onClick={() => {
+          setMenuOpen((open) => !open);
+          setOpenGroup(null);
+        }}
       >
         {menuOpen ? <X /> : <Menu />}
       </button>
