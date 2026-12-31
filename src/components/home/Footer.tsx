@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { reveal } from "./motion";
 import { ArrowUp } from "lucide-react";
@@ -32,6 +33,22 @@ const columns = [
 ];
 
 export default function Footer() {
+  const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    function updateVisibility() {
+      setShowTop(window.scrollY >= window.innerHeight * 0.5);
+    }
+
+    updateVisibility();
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    window.addEventListener("resize", updateVisibility);
+    return () => {
+      window.removeEventListener("scroll", updateVisibility);
+      window.removeEventListener("resize", updateVisibility);
+    };
+  }, []);
+
   return (
     <>
       <motion.footer {...reveal(0, 14)} className={css.footer}>
@@ -61,9 +78,15 @@ export default function Footer() {
           ))}
         </div>
       </motion.footer>
-      <a className={css.top} href="#page-top" aria-label="Back to top">
+      <button
+        className={css.top}
+        data-visible={showTop}
+        type="button"
+        aria-label="Back to top"
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      >
         <ArrowUp />
-      </a>
+      </button>
     </>
   );
 }
