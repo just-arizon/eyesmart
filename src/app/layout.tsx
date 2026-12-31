@@ -8,7 +8,7 @@ export const metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-NG">
-      <body>{children}</body>
+      <body className="site-body">{children}</body>
     </html>
   );
 }

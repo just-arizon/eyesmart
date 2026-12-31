@@ -1,7 +1,11 @@
 footer.footer {
   display: block;
-  padding: 64px 5% 24px;
-  color: #113351;
+  box-sizing: border-box;
+  width: 96%;
+  max-width: 1800px;
+  margin-inline: auto;
+  padding: 64px clamp(16px, 3vw, 48px) 24px;
+  color: var(--color-navy);
   font-size: 16px;
 }
 
@@ -79,5 +83,10 @@ footer.footer {
 @media (max-width: 480px) {
   .footer .grid {
     grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  footer.footer {
+    width: 94%;
   }
 }

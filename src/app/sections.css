@@ -2,7 +2,7 @@
   --gap: clamp(58px, 7vw, 130px);
 }
 section[id] {
-  scroll-margin-top: 28px;
+  scroll-margin-top: 96px;
 }
 .story,
 .care,

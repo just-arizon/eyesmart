@@ -1,82 +1,58 @@
 "use client";
-import type { CSSProperties } from "react";
-import { motion } from "framer-motion";
+import Link from "next/link";
 import AnimatedCounter from "./AnimatedCounter";
-import { impactStats, type ImpactStat } from "./impactStatsData";
+import { impactStats } from "./impactStatsData";
 import css from "../../styles/modules/ImpactStats.module.css";
 
 const isPreview = process.env.NODE_ENV !== "production";
 
-function resolve(stat: ImpactStat) {
-  if (stat.verified && stat.value !== null) {
-    return { ...stat, shown: stat.value, mock: false };
-  }
-  return isPreview ? { ...stat, shown: stat.previewValue, mock: true } : null;
+function EyeMotif({ className }: { className: string }) {
+  return (
+    <svg className={className} viewBox="0 0 200 200" aria-hidden="true">
+      <path d="M5 100Q100 0 195 100Q100 200 5 100Z" />
+      <path d="M30 100Q100 30 170 100Q100 170 30 100Z" />
+      <circle cx="100" cy="100" r="30" />
+      <circle cx="100" cy="100" r="12" />
+    </svg>
+  );
 }
 
 export default function ImpactStats() {
-  const stats = impactStats.map(resolve).filter((s) => s !== null);
+  const stats = impactStats.flatMap((s) => {
+    const real = s.verified && s.value !== null;
+    if (!real && !isPreview) return [];
+    return [{ ...s, shown: real ? s.value! : s.previewValue, mock: !real }];
+  });
   if (stats.length === 0) return null;
 
   return (
-    <section className={css.section} aria-labelledby="impact-stats-title">
-      <h2 id="impact-stats-title" className={css.label}>
-        Our impact in numbers
-      </h2>
+    <section id="impact-stats" className={css.band} aria-labelledby="impact-stats-title">
+      <EyeMotif className={`${css.motif} ${css.topLeft}`} />
+      <EyeMotif className={`${css.motif} ${css.bottomRight}`} />
 
-      <div className={css.wrap}>
-        {stats.length === 4 && (
-          <motion.svg
-            className={css.line}
-            viewBox="0 0 1200 60"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.8 }}
-          >
-            <motion.path
-              d="M0 40 C150 0 250 0 400 30 S650 60 800 30 S1050 0 1200 25"
-              variants={{ hidden: { pathLength: 0 }, visible: { pathLength: 1 } }}
-              transition={{ duration: 2, ease: "easeInOut" }}
-            />
-          </motion.svg>
-        )}
+      <h2 id="impact-stats-title" className={css.title}>Our Impact</h2>
 
-        <ul className={css.grid} style={{ "--cols": stats.length } as CSSProperties}>
-          {stats.map((stat, index) => {
-            const chars = stat.shown.toLocaleString("en-NG").length + 1;
-            return (
-              <li key={stat.id} className={css.item}>
-                <motion.span
-                  className={css.divider}
-                  aria-hidden="true"
-                  initial={{ scaleY: 0 }}
-                  whileInView={{ scaleY: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.8, delay: index * 0.15 }}
-                />
-                <div className={css.value}>
-                  <span
-                    className={css.number}
-                    style={{ "--chars": chars } as CSSProperties}
-                  >
-                    <AnimatedCounter value={stat.shown} delay={index * 0.15} />
-                    {stat.showPlus && <span className={css.plus}>+</span>}
-                  </span>
-                </div>
-                <p className={css.name}>{stat.label}</p>
-                {stat.note && <p className={css.meta}>{stat.note}</p>}
-                {stat.mock && <p className={css.mock}>Sample figure, not real data</p>}
-                {!stat.mock && stat.period && <p className={css.meta}>{stat.period}</p>}
-                {!stat.mock && stat.source && (
-                  <p className={css.meta}>Source: {stat.source}</p>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+      <ul className={css.grid}>
+        {stats.map((stat, i) => (
+          <li key={stat.id}>
+            <span className={css.number}>
+              <AnimatedCounter value={stat.shown} delay={i * 0.15} />
+              {stat.showPlus && "+"}
+            </span>
+            <p className={css.label}>
+              <strong>{stat.bold}</strong> {stat.rest}
+            </p>
+          </li>
+        ))}
+      </ul>
+
+      <Link className={css.button} href="/partnership">
+        Support Our Work
+      </Link>
+
+      {stats.some((s) => s.mock) && (
+        <p className={css.mock}>Sample figures for preview, not real data</p>
+      )}
     </section>
   );
 }

@@ -72,8 +72,8 @@ export default function Home() {
   ));
   return (
     <MotionConfig reducedMotion="user">
+      <SiteHeader onGetEyeCare={() => show(booking)} />
       <main id="home">
-        <SiteHeader onGetEyeCare={() => show(booking)} />
         <Hero />
         {/* <CategoryStrip categories={categories} show={show} /> */}
         {/* <VisionMission /> */}
@@ -82,7 +82,7 @@ export default function Home() {
         {/* <Initiatives /> */}
         {/* <Socials /> */}
         {/* <WhatWeDo /> */}
-        {/* <ImpactStats/> */}
+        <ImpactStats/>
         {/* <EyeCare /> */}
         {/* <GetEyeCare /> */}
         {/* <Partnership /> */}

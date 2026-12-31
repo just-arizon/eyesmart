@@ -39,6 +39,10 @@
     line-height: var(--leading-body);
   }
 
+  .site-body {
+    overflow-x: clip;
+  }
+
   main {
     width: 96%;
     max-width: 1800px;
