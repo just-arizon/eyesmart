@@ -18,10 +18,14 @@ function EyeMotif({ className }: { className: string }) {
 }
 
 export default function ImpactStats() {
-  const stats = impactStats.flatMap((s) => {
+  const stats = impactStats.map((s) => {
     const real = s.verified && s.value !== null;
-    if (!real && !isPreview) return [];
-    return [{ ...s, shown: real ? s.value! : s.previewValue, mock: !real }];
+    const preview = !real && isPreview;
+    return {
+      ...s,
+      shown: real ? s.value : preview ? s.previewValue : null,
+      mock: preview,
+    };
   });
   if (stats.length === 0) return null;
 
@@ -36,8 +40,14 @@ export default function ImpactStats() {
         {stats.map((stat, i) => (
           <li key={stat.id}>
             <span className={css.number}>
-              <AnimatedCounter value={stat.shown} delay={i * 0.15} />
-              {stat.showPlus && "+"}
+              {stat.shown === null ? (
+                <span aria-label="Coming soon">—</span>
+              ) : (
+                <>
+                  <AnimatedCounter value={stat.shown} delay={i * 0.15} />
+                  {stat.showPlus && "+"}
+                </>
+              )}
             </span>
             <p className={css.label}>
               <strong>{stat.bold}</strong> {stat.rest}
@@ -46,12 +56,15 @@ export default function ImpactStats() {
         ))}
       </ul>
 
-      <Link className={css.button} href="/partnership">
+      <Link className={css.button} href="/partnerships">
         Support Our Work
       </Link>
 
       {stats.some((s) => s.mock) && (
         <p className={css.mock}>Sample figures for preview, not real data</p>
+      )}
+      {!isPreview && stats.some((s) => s.shown === null) && (
+        <p className={css.mock}>Verified figures coming soon.</p>
       )}
     </section>
   );
