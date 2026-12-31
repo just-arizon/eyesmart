@@ -1,6 +1,5 @@
-import SitePageFrame from "../../components/SitePageFrame";
-import GetEyeCare from "../../components/home/GetEyeCare";
+import ComingSoonPage from "../../components/ComingSoonPage";
 
 export default function GetEyeCarePage() {
-  return <SitePageFrame><GetEyeCare /></SitePageFrame>;
+  return <ComingSoonPage />;
 }

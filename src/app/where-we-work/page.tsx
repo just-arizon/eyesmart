@@ -1,12 +1,5 @@
-import SitePageFrame from "../../components/SitePageFrame";
-import Initiatives from "../../components/home/Initiatives";
-import VisionMission from "../../components/home/VisionMission";
+import ComingSoonPage from "../../components/ComingSoonPage";
 
 export default function WhereWeWorkPage() {
-  return (
-    <SitePageFrame>
-      <Initiatives />
-      <VisionMission />
-    </SitePageFrame>
-  );
+  return <ComingSoonPage />;
 }

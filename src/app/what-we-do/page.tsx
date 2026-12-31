@@ -1,6 +1,5 @@
-import SitePageFrame from "../../components/SitePageFrame";
-import WhatWeDo from "../../components/home/WhatWeDo";
+import ComingSoonPage from "../../components/ComingSoonPage";
 
 export default function WhatWeDoPage() {
-  return <SitePageFrame><WhatWeDo /></SitePageFrame>;
+  return <ComingSoonPage />;
 }

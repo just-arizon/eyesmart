@@ -1,0 +1,14 @@
+.page {
+  display: grid;
+  min-height: 62svh;
+  place-items: center;
+  padding: 48px var(--space-inline);
+  background: #fff;
+  text-align: center;
+}
+
+.page h1 {
+  margin: 0;
+  color: var(--color-navy);
+  font-size: clamp(42px, 8vw, 96px);
+}

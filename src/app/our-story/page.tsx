@@ -1,6 +1,5 @@
-import SitePageFrame from "../../components/SitePageFrame";
-import About from "../../components/home/About";
+import ComingSoonPage from "../../components/ComingSoonPage";
 
 export default function OurStoryPage() {
-  return <SitePageFrame><About /></SitePageFrame>;
+  return <ComingSoonPage />;
 }

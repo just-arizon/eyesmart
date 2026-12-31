@@ -1,5 +1,5 @@
-import InitiativeDetail from "../../../components/InitiativeDetail";
+import ComingSoonPage from "../../../components/ComingSoonPage";
 
 export default function CommunityCarePage() {
-  return <InitiativeDetail slug="community-care" />;
+  return <ComingSoonPage />;
 }

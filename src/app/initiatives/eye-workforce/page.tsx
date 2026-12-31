@@ -1,5 +1,5 @@
-import InitiativeDetail from "../../../components/InitiativeDetail";
+import ComingSoonPage from "../../../components/ComingSoonPage";
 
 export default function EyeWorkforcePage() {
-  return <InitiativeDetail slug="eye-workforce" />;
+  return <ComingSoonPage />;
 }

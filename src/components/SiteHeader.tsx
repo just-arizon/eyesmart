@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import css from "../styles/modules/SiteHeader.module.css";
+import EyeSmartBrand from "./EyeSmartBrand";
 
 const groups = [
   {
@@ -116,11 +117,7 @@ export default function SiteHeader({ onGetEyeCare }: { onGetEyeCare?: () => void
   return (
     <header ref={ref} className={`${css.header} ${headerHidden ? css.hidden : ""}`}>
       <Link className={css.brand} href="/" onClick={close}>
-        <img className={css.brandLogo} src="/EyeSmartLogo.svg" alt="" width="90" height="40" />
-        <span className={css.brandCopy}>
-          <strong className={css.brandName}>Eye Smart Vision Foundation</strong>
-          <span className={css.brandTagline}>The smart way to better sight.</span>
-        </span>
+        <EyeSmartBrand />
       </Link>
 
       <nav id="main-nav" className={`${css.nav} ${menuOpen ? css.open : ""}`} aria-label="Main">
