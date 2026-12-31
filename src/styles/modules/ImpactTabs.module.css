@@ -1,13 +1,16 @@
 .section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   padding: clamp(64px, 8vw, 112px) 20px;
-  background: #fff;
-  color: #403b6b;
+  background: var(--color-bg);
+  color: var(--color-navy);
   text-align: center;
 }
 
 .eyebrow {
   margin: 0 0 10px;
-  color: #f15b42;
+  color: var(--color-green-dark);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -17,6 +20,7 @@
 .heading {
   max-width: 760px;
   margin: 0 auto 22px;
+  color: var(--color-navy);
   font-size: clamp(26px, 3.1vw, 42px);
   font-weight: 400;
   letter-spacing: -0.025em;
@@ -36,7 +40,7 @@
   padding: 0 14px;
   border: 0;
   border-radius: 999px;
-  background: #40386c;
+  background: var(--color-navy);
   color: white;
   font-size: 10px;
   font-weight: 700;
@@ -48,17 +52,18 @@
 
 .tab:hover,
 .tab:focus-visible {
-  background: #514782;
+  background: var(--color-green-dark);
 }
 
 .active,
 .active:hover,
 .active:focus-visible {
-  background: #f15b42;
+  background: var(--color-green);
+  color: var(--color-navy);
 }
 
 .tab:focus-visible {
-  outline: 3px solid #f15b42;
+  outline: 3px solid var(--color-green-dark);
   outline-offset: 3px;
 }
 
@@ -90,7 +95,7 @@
 
 .note p {
   margin: 0;
-  color: #514b79;
+  color: var(--color-text);
   font-size: clamp(13px, 1.15vw, 16px);
   line-height: 1.45;
 }
