@@ -20,6 +20,7 @@ import Initiatives from "../components/home/Initiatives";
 import Socials from "../components/home/Socials";
 import WhatWeDo from "../components/home/WhatWeDo";
 import ImpactStats from "../components/home/ImpactStats";
+import ImpactTabs from "../components/home/ImpactTabs";
 import About from "../components/home/About";
 import Footer from "../components/home/Footer";
 import OurImpact from "../components/home/OurImpact/OurImpact";
@@ -75,6 +76,7 @@ export default function Home() {
       <SiteHeader onGetEyeCare={() => show(booking)} />
       <main id="home">
         <Hero />
+        <ImpactTabs />
         {/* <CategoryStrip categories={categories} show={show} /> */}
         {/* <VisionMission /> */}
         {/* <About /> */}
