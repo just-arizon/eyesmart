@@ -1,0 +1,135 @@
+.page {
+  padding: 0 var(--space-inline) 72px;
+}
+
+.intro {
+  max-width: 980px;
+  padding: clamp(56px, 9vw, 128px) 0 clamp(32px, 5vw, 64px);
+}
+
+.eyebrow {
+  margin: 0 0 16px;
+  color: var(--color-green-dark);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.title {
+  max-width: 900px;
+  margin: 0;
+  font-size: clamp(42px, 7vw, 96px);
+}
+
+.description {
+  max-width: 680px;
+  margin: 24px 0 0;
+  color: var(--color-text);
+  font-size: clamp(18px, 1.6vw, 24px);
+}
+
+.content {
+  max-width: 1100px;
+  padding-bottom: 48px;
+}
+
+.list {
+  display: grid;
+  gap: 0;
+  max-width: 850px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  padding: 20px 0;
+  border-top: 1px solid rgb(13 50 82 / 16%);
+  color: var(--color-text);
+  font-size: clamp(17px, 1.4vw, 21px);
+}
+
+.list strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--color-navy);
+}
+
+.storyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.storyCard {
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-green-light);
+}
+
+.storyImage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+
+.storyImage img {
+  object-fit: cover;
+}
+
+.storyCopy {
+  padding: 22px;
+}
+
+.storyCopy h2 {
+  margin: 0;
+  font-size: clamp(22px, 2vw, 30px);
+}
+
+.storyCopy p {
+  margin: 12px 0 0;
+  color: var(--color-text);
+}
+
+.detailLayout {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+}
+
+.detailImage {
+  position: relative;
+  min-height: 320px;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  aspect-ratio: 4 / 3;
+}
+
+.detailImage img { object-fit: cover; }
+
+.detailCopy h2 {
+  margin: 0 0 18px;
+  font-size: clamp(24px, 3vw, 40px);
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 28px;
+  padding: 0 22px;
+  border-radius: var(--radius-button);
+  background: var(--color-green);
+  color: var(--color-navy);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.action:hover { background: var(--color-green-dark); color: white; }
+
+@media (max-width: 760px) {
+  .storyGrid { grid-template-columns: 1fr; }
+  .detailLayout { grid-template-columns: 1fr; }
+}

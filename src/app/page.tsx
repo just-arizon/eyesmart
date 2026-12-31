@@ -79,7 +79,7 @@ export default function Home() {
         {/* <VisionMission /> */}
         {/* <About /> */}
         {/* <OurImpact /> */}
-        <Initiatives />
+        {/* <Initiatives /> */}
         {/* <Socials /> */}
         {/* <WhatWeDo /> */}
         {/* <ImpactStats/> */}

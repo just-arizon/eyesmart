@@ -10,23 +10,31 @@ const groups = [
   {
     label: "Our Work",
     links: [
-      { label: "What we do", href: "/#what-we-do" },
+      { label: "What we do", href: "/what-we-do" },
     ],
   },
   {
     label: "Impact",
     links: [
-      { label: "Research & Evidence", href: "/#impact" },
+      { label: "Research & Evidence", href: "/research-evidence" },
      
     ],
   },
   {
     label: "About Us",
     links: [
-      { label: "Our Story", href: "/#about" },
-      { label: "Where We Work", href: "/#vision-mission" },
-      { label: "Join Our Team", href: "/#vision-mission" },
-      { label: "Blog", href: "/#vision-mission" },
+      { label: "Our Story", href: "/our-story" },
+      { label: "Where We Work", href: "/where-we-work" },
+      { label: "Join Our Team", href: "/join-our-team" },
+      { label: "Blog", href: "/blog" },
+    ],
+  },
+  {
+    label: "Our Initiatives",
+    links: [
+      { label: "Eye Campus", href: "/initiatives/eye-campus" },
+      { label: "EyeSmart Community Care", href: "/initiatives/community-care" },
+      { label: "EyeSmart Workforce", href: "/initiatives/eye-workforce" },
     ],
   },
 ];
@@ -100,7 +108,7 @@ export default function SiteHeader({ onGetEyeCare }: { onGetEyeCare?: () => void
   );
 
   const partner = (
-    <Link className={css.secondary} href="/partnership" onClick={close}>
+    <Link className={css.secondary} href="/partnerships" onClick={close}>
       Donate
     </Link>
   );
@@ -110,8 +118,8 @@ export default function SiteHeader({ onGetEyeCare }: { onGetEyeCare?: () => void
       <Link className={css.brand} href="/" onClick={close}>
         <img className={css.brandLogo} src="/EyeSmartLogo.svg" alt="" width="90" height="40" />
         <span className={css.brandCopy}>
-          <strong className={css.brandName}>Smart Vision</strong>
-          <span className={css.brandTagline}>Smarter way to better sight.</span>
+          <strong className={css.brandName}>Eye Smart Vision Foundation</strong>
+          <span className={css.brandTagline}>The smart way to better sight.</span>
         </span>
       </Link>
 

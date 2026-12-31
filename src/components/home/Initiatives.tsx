@@ -2,27 +2,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import css from "../../styles/modules/Initiatives.module.css";
-
-const initiatives = [
-  {
-    title: "EyeSmart Campus",
-    text: "We work with schools to offer eye checks and help students who struggle to see the board.",
-    image: "/initiative-schools.webp",
-    alt: "A pupil having an eye check at school",
-  },
-  {
-    title: "EyeSmart Community Care",
-    text: "We bring screenings and eye health education to communities where a clinic can be hard to reach.",
-    image: "/initiative-community.webp",
-    alt: "An optometrist screening a community member",
-  },
-  {
-    title: "EyeSmart Workforce vision",
-    text: "We help teams spot vision problems and choose eye protection for the work they do.",
-    image: "/initiative-workplace.webp",
-    alt: "A tailor wearing glasses while sewing",
-  },
-];
+import { initiatives } from "./initiativeData";
 
 export default function Initiatives() {
   return (

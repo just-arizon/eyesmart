@@ -21,9 +21,9 @@
   color: inherit;
   text-decoration: none;
 }
-.brandLogo { display: block; width: 90px; height: 40px; object-fit: contain; }
+.brandLogo { display: block; width:60px; height: 40px; object-fit: contain; }
 .brandCopy { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; line-height: 1.1; }
-.brandName { font-size: clamp(18px, 1.55vw, 25px); font-weight: 650; letter-spacing: -0.035em; white-space: nowrap; }
+.brandName { font-size: clamp(16px, 1vw, 20px); font-weight: 650; letter-spacing: -0.035em; white-space: nowrap; }
 .brandTagline { color: var(--color-text); font-size: clamp(9px, 0.78vw, 12px); font-weight: 400; white-space: nowrap; }
 .nav { justify-self: center; }
 
@@ -111,9 +111,9 @@
   .actions { display: none; }
 
   .brand { min-width: 0; gap: 7px; }
-  .brandLogo { width: 72px; height: 32px; }
-  .brandName { font-size: 17px; }
-  .brandTagline { font-size: 9px; }
+  .brandLogo { width: 45px; height: 32px; }
+  .brandName { font-size: 20px; }
+  .brandTagline { font-size: 10px; }
 
   .toggle {
     display: grid;

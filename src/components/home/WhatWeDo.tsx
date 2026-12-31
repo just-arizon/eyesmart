@@ -13,7 +13,7 @@ const services = [
     description:
       "We help children and adults access professional eye examinations, appropriate prescriptions and affordable glasses.",
     cta: "Explore glasses support",
-    href: "#glasses-support",
+    href: "/get-eye-care",
     image: "/what-we-do-glasses.webp",
     alt: "A Nigerian schoolchild wearing glasses in a sunlit classroom",
   },
@@ -24,7 +24,7 @@ const services = [
     description:
       "We help people access specialist assessments, referrals and cataract surgery through partnerships with eye care providers.",
     cta: "Explore cataract support",
-    href: "#cataract-support",
+    href: "/get-eye-care",
     image: "/what-we-do-cataract.webp",
     alt: "An older Nigerian adult having an eye examination with an optometrist",
   },
