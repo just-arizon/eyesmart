@@ -4,6 +4,7 @@ import { reveal } from "./motion";
 import { ArrowUp } from "lucide-react";
 import { FaInstagram, FaTiktok, FaXTwitter, FaYoutube } from "react-icons/fa6";
 import EyeSmartBrand from "../EyeSmartBrand";
+import { siteNavigationGroups } from "../siteNavigation";
 import css from "../../styles/modules/Footer.module.css";
 
 // Replace with your real contact details and profile links
@@ -19,24 +20,9 @@ const socials = [
 ];
 
 const columns = [
+  ...siteNavigationGroups,
   {
-    title: "Foundation",
-    links: [
-      { label: "About Us", href: "/#about" },
-      { label: "Our Impact", href: "/#impact" },
-      { label: "Partnerships", href: "/partnerships" },
-    ],
-  },
-  {
-    title: "Programmes",
-    links: [
-      { label: "EyeSmart Campus", href: "/programmes#initiatives" },
-      { label: "Community Care", href: "/programmes#initiatives" },
-      { label: "Workforce", href: "/programmes#initiatives" },
-    ],
-  },
-  {
-    title: "Contact",
+    label: "Contact",
     links: [
       { label: "WhatsApp", href: WHATSAPP },
       { label: "Email", href: EMAIL },
@@ -47,36 +33,37 @@ const columns = [
 
 export default function Footer() {
   return (
-    <motion.footer {...reveal(0, 14)} className={css.footer}>
-      <div className={css.grid}>
-        <div>
-          <EyeSmartBrand />
-          <div className={css.socials}>
-            {socials.map(({ name, href, icon: Icon }) => (
-              <a key={name} href={href} aria-label={name} target="_blank" rel="noopener noreferrer">
-                <Icon aria-hidden="true" />
-              </a>
-            ))}
+    <>
+      <motion.footer {...reveal(0, 14)} className={css.footer}>
+        <div className={css.grid}>
+          <div>
+            <EyeSmartBrand />
+            <div className={css.socials}>
+              {socials.map(({ name, href, icon: Icon }) => (
+                <a key={name} href={href} aria-label={name} target="_blank" rel="noopener noreferrer">
+                  <Icon aria-hidden="true" />
+                </a>
+              ))}
+            </div>
           </div>
+
+          {columns.map((column) => (
+            <div key={column.label}>
+              <h3>{column.label}</h3>
+              <ul>
+                {column.links.map((link, index) => (
+                  <li key={`${column.label}-${index}`}>
+                    <a href={link.href}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-
-       {columns.map((column) => (
-  <div key={column.title}>
-    <h3>{column.title}</h3>
-    <ul>
-      {column.links.map((link) => (
-        <li key={link.label}>
-          <a href={link.href}>{link.label}</a>
-        </li>
-      ))}
-    </ul>
-  </div>
-))}
-      </div>
-
-      <a className={css.top} href="/#home" aria-label="Back to top">
+      </motion.footer>
+      <a className={css.top} href="#page-top" aria-label="Back to top">
         <ArrowUp />
       </a>
-    </motion.footer>
+    </>
   );
 }

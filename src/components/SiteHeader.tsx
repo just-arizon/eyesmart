@@ -6,39 +6,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import css from "../styles/modules/SiteHeader.module.css";
 import EyeSmartBrand from "./EyeSmartBrand";
-
-const groups = [
-  {
-    label: "Our Work",
-    links: [
-      { label: "What we do", href: "/what-we-do" },
-    ],
-  },
-  {
-    label: "Impact",
-    links: [
-      { label: "Research & Evidence", href: "/research-evidence" },
-     
-    ],
-  },
-  {
-    label: "About Us",
-    links: [
-      { label: "Our Story", href: "/our-story" },
-      { label: "Where We Work", href: "/where-we-work" },
-      { label: "Join Our Team", href: "/join-our-team" },
-      { label: "Blog", href: "/blog" },
-    ],
-  },
-  {
-    label: "Our Initiatives",
-    links: [
-      { label: "Eye Campus", href: "/initiatives/eye-campus" },
-      { label: "EyeSmart Community Care", href: "/initiatives/community-care" },
-      { label: "EyeSmart Workforce", href: "/initiatives/eye-workforce" },
-    ],
-  },
-];
+import { siteNavigationGroups as groups } from "./siteNavigation";
 export default function SiteHeader({ onGetEyeCare }: { onGetEyeCare?: () => void }) {
   const pathname = usePathname();
   const ref = useRef<HTMLElement>(null);
@@ -115,7 +83,7 @@ export default function SiteHeader({ onGetEyeCare }: { onGetEyeCare?: () => void
   );
 
   return (
-    <header ref={ref} className={`${css.header} ${headerHidden ? css.hidden : ""}`}>
+    <header id="page-top" ref={ref} className={`${css.header} ${headerHidden ? css.hidden : ""}`}>
       <Link className={css.brand} href="/" onClick={close}>
         <EyeSmartBrand />
       </Link>
