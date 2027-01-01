@@ -1,0 +1,203 @@
+.page {
+  color: var(--color-navy);
+}
+.section {
+  margin: clamp(48px, 5.5vw, 84px) auto;
+  max-width: 1200px;
+  padding: 0 16px;
+  text-align: center;
+}
+.page h2 {
+  font-size: clamp(30px, 1.2vw, 54px);
+  margin: 0 0 40px;
+}
+.label {
+  color: var(--color-green-dark);
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.hero {
+  position: relative;
+}
+.heroPhoto {
+  position: relative;
+  height: clamp(320px, 45vw, 620px);
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+.page img {
+  object-fit: cover;
+}
+.heroCard {
+  position: relative;
+  width: min(90%, 820px);
+  margin: -90px auto 0;
+  padding: 32px;
+  text-align: center;
+  background: var(--color-green);
+  border-radius: var(--radius-card);
+}
+.heroCard .label {
+  color: var(--color-bg);
+}
+.heroCard h1 {
+  margin: 0;
+  font-size: clamp(30px, 1.5vw, 64px);
+}
+
+.served {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 0;
+  list-style: none;
+}
+.served li {
+  flex: 1 1 160px;
+  max-width: 220px;
+  padding: 10px 10px 16px;
+  background: var(--color-green-light);
+  border-radius: 24px;
+  font-weight: 500;
+}
+.served li div {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  margin-bottom: 12px;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.band {
+  margin: clamp(48px, 5.5vw, 84px) auto;
+  padding: 80px var(--space-inline);
+  text-align: center;
+  background: var(--color-green-light);
+  border-radius: var(--radius-card);
+}
+.page .band h2 {
+  max-width: 22ch;
+  margin-inline: auto;
+}
+.band ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+.band a {
+  display: block;
+  padding: 12px 28px;
+  border: 2px solid var(--color-navy);
+  border-radius: 100px;
+  font-weight: 600;
+}
+.band a:hover {
+  background: var(--color-navy);
+  color: white;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+.tabs button {
+  padding: 0 20px;
+  background: var(--color-green-light);
+}
+.tabs button[aria-pressed="true"] {
+  background: var(--color-navy);
+  color: white;
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 40px;
+  text-align: left;
+}
+.featurePhoto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+.featureCopy h3 {
+  font-size: clamp(24px, 2.4vw, 40px);
+  margin: 0 0 16px;
+}
+.featureCopy p {
+  color: var(--color-text);
+  font-size: 19px;
+}
+
+.overlap {
+  gap: 0;
+}
+.overlap .featureCopy {
+  position: relative;
+  margin-left: -80px;
+  padding: 36px;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 16px 40px rgb(13 50 82 / 0.14);
+}
+
+@media (max-width: 800px) {
+  .feature {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .overlap .featureCopy {
+    margin: -48px 12px 0;
+    padding: 24px;
+  }
+}
+
+/* Who we serve: three equal cards across the full width */
+.page .served {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin: 0;
+}
+
+.page .served li {
+  max-width: none;
+  padding: 14px 14px 40px;
+}
+
+.page .served li div {
+  aspect-ratio: 4 / 3;
+  margin-bottom: 20px;
+}
+
+.served h3 {
+  margin: 0 0 10px;
+  padding: 0 12px;
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 500;
+}
+
+.served p {
+  margin: 0;
+  padding: 0 12px;
+  color: var(--color-text);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+@media (max-width: 800px) {
+  .page .served {
+    grid-template-columns: 1fr;
+  }
+}
