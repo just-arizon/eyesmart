@@ -89,9 +89,9 @@ export default function Home() {
         <Socials />
         <Quote />
         <JoinTeam />
+        <Partnership />
         <FAQs />
         {/* <GetEyeCare /> */}
-        {/* <Partnership /> */}
         {/* <Sections show={show} plan={() => show(booking)} /> */}
         <dialog
           ref={dialog}
