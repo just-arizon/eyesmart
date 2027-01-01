@@ -28,6 +28,7 @@ import EyeCare from "../components/home/EyeCare";
 import GetEyeCare from "../components/home/GetEyeCare";
 import Partnership from "../components/home/Partnership";
 import Quote from "../components/home/Quote";
+import JoinTeam from "../components/JoinTeam";
 
 const categories = [
   {
@@ -87,6 +88,7 @@ export default function Home() {
         {/* <WhatWeDo /> */}
         <ImpactStats/>
         <Quote />
+        <JoinTeam />
         {/* <EyeCare /> */}
         {/* <GetEyeCare /> */}
         {/* <Partnership /> */}

@@ -1,0 +1,77 @@
+.band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100vw;
+  margin: var(--space-section) 0 var(--space-section) calc(50% - 50vw);
+  padding: clamp(80px, 9vw, 150px) var(--space-inline);
+  background: var(--color-green);
+  color: var(--color-navy);
+  text-align: center;
+}
+
+.band .label {
+  margin: 0 0 24px;
+  font-size: clamp(15px, 1.3vw, 23px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.band .title {
+  max-width: 20ch;
+  margin: 0 auto 48px;
+  font-size: clamp(34px, 3.6vw, 66px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 58px;
+  padding: 0 64px;
+  border-radius: var(--radius-button);
+  background: var(--color-navy);
+  color: var(--color-green);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.button:hover {
+  background: var(--color-green-dark);
+  color: var(--color-bg);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--color-navy);
+  outline-offset: 4px;
+}
+
+.motif {
+  position: absolute;
+  z-index: -1;
+  width: clamp(200px, 22vw, 400px);
+  fill: none;
+  stroke: var(--color-bg);
+  stroke-width: 7;
+  opacity: 0.75;
+}
+
+.topLeft { top: -110px; left: -100px; rotate: 30deg; }
+.bottomRight { right: -130px; bottom: -130px; rotate: -20deg; }
+
+@media (max-width: 600px) {
+  .button {
+    padding: 0 32px;
+  }
+
+  .motif {
+    opacity: 0.4;
+  }
+}
