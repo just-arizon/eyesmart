@@ -3,18 +3,13 @@ import Image from "next/image";
 import { MotionConfig, motion } from "framer-motion";
 import css from "../../styles/modules/Quote.module.css";
 
-// DUMMY quotes. Replace with real ones used with permission, then set isSample to false.
-const isSample = true;
-
 const people = [
-  { quote: "I can see the board from my seat now, and I enjoy joining in during lessons.", name: "Sample name", role: "Student", image: "/quote-1.webp" },
-  { quote: "Reading prices and counting change is much easier with my new glasses.", name: "Sample name", role: "Trader", image: "/quote-2.webp" },
-  { quote: "The outreach brought eye checks close to home for many of our neighbours.", name: "Sample name", role: "Community leader", image: "/quote-3.webp" },
+  { quote: "I can see the board clearly now, and it is easier to follow along in class.", name: "Illustrative quote", role: "Student perspective", image: "/initiative-schools.webp" },
+  { quote: "I can read labels and compare prices more easily when I can see clearly.", name: "Illustrative quote", role: "Trader perspective", image: "/initiative-workplace.webp" },
+  { quote: "When eye checks happen closer to home, it is easier to learn what support may be needed.", name: "Illustrative quote", role: "Community perspective", image: "/initiative-community.webp" },
 ];
 
 export default function Quote() {
-  if (isSample && process.env.NODE_ENV === "production") return null;
-
   return (
     <MotionConfig reducedMotion="user">
       <section className={css.section} aria-label="What people say">
@@ -45,7 +40,6 @@ export default function Quote() {
             </motion.figure>
           ))}
         </div>
-       
       </section>
     </MotionConfig>
   );
