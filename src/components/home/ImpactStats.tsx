@@ -51,9 +51,6 @@ export default function ImpactStats() {
         Support Our Work
       </Link>
 
-      {stats.some((s) => s.mock) && (
-        <p className={css.mock}>Preview sample figures — not verified impact totals</p>
-      )}
     </section>
   );
 }
