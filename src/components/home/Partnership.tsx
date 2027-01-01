@@ -24,7 +24,7 @@ export default function Partners() {
       >
         <span className={css.label}>Join the movement</span>
         <h2 id="partners-title" className={css.title}>
-          We work together to bring clear vision closer to more people.
+          We collaborate across sectors to scale the uptake of eyeglasses.
         </h2>
 
         <div className={css.slots}>

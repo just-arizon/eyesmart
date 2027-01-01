@@ -34,7 +34,7 @@ export default function JoinTeam() {
             Help more people experience the wonder of clear vision.
           </h2>
           <a className={css.button} href={APPLY_LINK}>
-            Volunteer With Us
+            View open positions
           </a>
         </motion.div>
       </section>
