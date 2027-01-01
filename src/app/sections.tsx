@@ -1,7 +1,6 @@
 "use client";
 import "./sections.css";
 import OurImpact from "../components/home/OurImpact/OurImpact";
-import EyeCare from "../components/home/EyeCare";
 import FeaturedEyewear from "../components/home/FeaturedEyewear";
 import Appointment from "../components/home/Appointment";
 import Footer from "../components/home/Footer";

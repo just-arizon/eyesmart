@@ -24,7 +24,7 @@ import ImpactTabs from "../components/home/ImpactTabs";
 import About from "../components/home/About";
 import Footer from "../components/home/Footer";
 import OurImpact from "../components/home/OurImpact/OurImpact";
-import EyeCare from "../components/home/EyeCare";
+import FAQs from "../components/home/faqs";
 import GetEyeCare from "../components/home/GetEyeCare";
 import Partnership from "../components/home/Partnership";
 import Quote from "../components/home/Quote";
@@ -84,12 +84,12 @@ export default function Home() {
         {/* <About /> */}
         {/* <OurImpact /> */}
         {/* <Initiatives /> */}
-        {/* <Socials /> */}
         {/* <WhatWeDo /> */}
         <ImpactStats/>
+        <Socials />
         <Quote />
         <JoinTeam />
-        {/* <EyeCare /> */}
+        <FAQs />
         {/* <GetEyeCare /> */}
         {/* <Partnership /> */}
         {/* <Sections show={show} plan={() => show(booking)} /> */}
