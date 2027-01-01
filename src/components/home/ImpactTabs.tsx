@@ -5,30 +5,17 @@ import { useState } from "react";
 import css from "../../styles/modules/ImpactTabs.module.css";
 
 const tabs = [
+
   {
-    id: "livelihoods",
-    label: "Livelihoods",
-    image: "/initiative-workplace.webp",
-    alt: "A tailor wearing glasses while working with fabric",
-    copy: "Clear vision can make everyday work easier, from reading fine details to handling tools and materials.",
-  },
-  {
-    id: "safety",
-    label: "Safety",
-    image: "/what-we-do-cataract.webp",
-    alt: "An older adult having an eye examination",
-    copy: "Regular eye checks can help people understand changes in their vision and discuss practical next steps with an eye care professional.",
-  },
-  {
-    id: "learning",
-    label: "Learning",
+    id: "eye-campus",
+    label: "Eye Campus",
     image: "/initiative-schools.webp",
     alt: "A pupil having an eye check at school",
     copy: "A student who struggles to see the board may also struggle to follow lessons. School eye checks can help connect students to support.",
   },
   {
-    id: "well-being",
-    label: "Well-being",
+    id: "community-care",
+    label: "Community-Care",
     image: "/initiative-community.webp",
     alt: "An optometrist screening a community member",
     copy: "Clearer vision can make it easier to manage everyday tasks, move around confidently and stay connected with others.",

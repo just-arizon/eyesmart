@@ -71,7 +71,8 @@ footer.footer {
 .top {
   position: fixed;
   right: max(3%, calc((100% - 1800px) / 2));
-  top: 50%;
+  top: auto;
+  bottom: 24px;
   z-index: 60;
   display: grid;
   place-items: center;
@@ -84,7 +85,7 @@ footer.footer {
   box-shadow: 0 8px 22px rgb(13 50 82 / 22%);
   opacity: 0;
   pointer-events: none;
-  transform: translate(12px, -50%);
+  transform: translateX(12px);
   visibility: hidden;
   transition: background 180ms ease, opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
 }
@@ -92,12 +93,12 @@ footer.footer {
 .top[data-visible="true"] {
   opacity: 1;
   pointer-events: auto;
-  transform: translateY(-50%);
+  transform: translateX(0);
   visibility: visible;
 }
 
 .top[data-visible="true"]:hover {
-  transform: translateY(calc(-50% - 3px));
+  transform: translateY(-3px);
   background: var(--color-green-dark);
 }
 
