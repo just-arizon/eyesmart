@@ -12,8 +12,8 @@ const script = Great_Vibes({ subsets: ["latin"], weight: "400" });
 const slides = [
   { image: "https://img.magnific.com/free-photo/beauti-american-african-adult-afro_1303-1375.jpg?semt=ais_hybrid&w=740&q=80", alt: "An older adult wearing glasses" },
   { image: "https://i.pinimg.com/1200x/91/85/ee/9185ee6bce07df04e4bb96782d10af92.jpg", alt: "A worker wearing glasses" },
-  { image: "https://i.pinimg.com/1200x/68/60/49/68604956e87b59b4954f3aaeb070ee0c.jpg", alt: "A student wearing glasses" },
-  { image: "https://i.pinimg.com/736x/11/2a/4c/112a4c8f46fb08717c9f55a2aeaa70af.jpg", alt: "A student wearing glasses" },
+  { image: "https://lh3.google.com/u/0/d/1JQ7Rh3zUPSnQiOaps190F1lGuHepSWHg=w1920-h826-iv1?auditContext=forDisplay", alt: "A student wearing glasses" },
+  { image: "https://lh3.google.com/u/0/d/1tIFllrFf9MxauM_KBWwZ-R2TZOj9WvIm=w1920-h826-iv1?auditContext=forDisplay", alt: "A student wearing glasses" },
 
 ];
 
