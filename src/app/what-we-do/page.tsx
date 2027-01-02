@@ -1,5 +1,6 @@
 import Image from "next/image";
 import SitePageFrame from "../../components/SitePageFrame";
+import RevealSection from "../../components/RevealSection";
 import PillarTabs, { type Tab } from "../../components/PillarTabs";
 import Partners from "../../components/home/Partnership";
 import css from "../../styles/modules/WhatWeDoPage.module.css";
@@ -47,7 +48,7 @@ export default function WhatWeDoPage() {
   return (
     <SitePageFrame>
       <div className={css.page}>
-        <section className={css.hero} aria-labelledby="page-title">
+        <RevealSection className={css.hero} labelledBy="page-title">
           <div className={css.heroPhoto}>
             <Image src={img.school.image} alt={img.school.alt} fill priority unoptimized />
           </div>
@@ -55,9 +56,9 @@ export default function WhatWeDoPage() {
             <p className={css.label}>WHAT WE DO</p>
             <h1 id="page-title">Bringing eye care closer to everyone.</h1>
           </div>
-        </section>
+        </RevealSection>
 
-        <section className={css.section}>
+        <RevealSection className={css.section} delay={0.08}>
           <h2>Who we serve</h2>
           <ul className={css.served}>
             {served.map((p) => (
@@ -68,24 +69,24 @@ export default function WhatWeDoPage() {
               </li>
             ))}
           </ul>
-        </section>
+        </RevealSection>
 
-        <section className={css.band}>
+        <RevealSection className={css.band} delay={0.08}>
           <h2>We advance our mission through three connected pillars.</h2>
           <ul>
             {pillars.map((p, i) => (
               <li key={p}><a href={`#pillar-${i + 1}`}>{p}</a></li>
             ))}
           </ul>
-        </section>
+        </RevealSection>
 
-        <section id="pillar-1" className={css.section}>
+        <RevealSection id="pillar-1" className={css.section} delay={0.08}>
           <p className={css.label}>Pillar 1</p>
           <h2>Access to eye care</h2>
           <PillarTabs tabs={access} />
-        </section>
+        </RevealSection>
 
-        <section id="pillar-2" className={css.section}>
+        <RevealSection id="pillar-2" className={css.section} delay={0.08}>
           <p className={css.label}>Pillar 2</p>
           <h2>Collaborative action</h2>
           <div className={css.feature}>
@@ -97,13 +98,13 @@ export default function WhatWeDoPage() {
               <p>We partner with communities, schools and eye care providers to bring services closer.</p>
             </div>
           </div>
-        </section>
+        </RevealSection>
 
-        <section id="pillar-3" className={css.section}>
+        <RevealSection id="pillar-3" className={css.section} delay={0.08}>
           <p className={css.label}>Pillar 3</p>
           <h2>Systems change</h2>
           <PillarTabs tabs={systems} overlap />
-        </section>
+        </RevealSection>
 
         <Partners />
       </div>
