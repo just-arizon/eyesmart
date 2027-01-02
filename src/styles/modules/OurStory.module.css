@@ -62,6 +62,11 @@
   padding: 0;
   list-style: none;
 }
+.who li  {
+  background-color: var(--color-green-light);
+  padding: 2em 1em;
+  border-radius: 1em;
+}
 .who li svg {
   margin: 0 auto 20px;
 }
@@ -81,7 +86,7 @@
 .founder {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  background: var(--color-green-light);
+  background: var(--color-green);
   text-align: left;
 }
 .media {
@@ -103,10 +108,10 @@
 .page .founder h2 {
   margin: 0 0 24px;
 }
-.founder blockquote {
+.founder .statement {
   margin: 0 0 24px;
   padding-left: 24px;
-  border-left: 6px solid var(--color-green);
+  border-left: 6px solid var(--color-bg);
   font-size: 21px;
   line-height: 1.7;
 }

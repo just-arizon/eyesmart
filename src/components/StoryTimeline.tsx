@@ -3,19 +3,30 @@ import { useState } from "react";
 import Image from "next/image";
 import css from "../styles/modules/OurStory.module.css";
 
-// Replace with real milestones, then set isSample to false
-const isSample = true;
 const milestones = [
-  { year: "Year 1", title: "The beginning", text: "Describe how EyeSmart started.", image: "/story-1.webp" },
-  { year: "Year 2", title: "First outreach", text: "Describe your first community visit.", image: "/story-2.webp" },
-  { year: "Today", title: "Where we are now", text: "Describe your current work.", image: "/story-3.webp" },
+  {
+    year: "Access",
+    title: "Connecting people with eye care",
+    text: "We help people access eye examinations, prescription glasses and the next step in care when it is needed.",
+    image: "/01.webp",
+  },
+  {
+    year: "Community",
+    title: "Taking care closer to home",
+    text: "Community screening and eye health education help bring vision support closer to where people live.",
+    image: "/initiative-community.webp",
+  },
+  {
+    year: "Today",
+    title: "Working across Nigeria",
+    text: "We work with communities, schools and eye care providers to improve access to quality eye care.",
+    image: "/initiative-schools.webp",
+  },
 ];
 
 export default function StoryTimeline() {
   const [active, setActive] = useState(0);
   const item = milestones[active];
-
-  if (isSample && process.env.NODE_ENV === "production") return null;
 
   return (
     <section className={css.journey}>
