@@ -40,10 +40,12 @@
 }
 .heroCard .label {
   color: var(--color-bg);
+  font-weight: 800;
 }
 .heroCard h1 {
   margin: 0;
   font-size: clamp(30px, 1.5vw, 64px);
+  font-weight: 400;
 }
 
 .served {
@@ -74,7 +76,7 @@
   margin: clamp(48px, 5.5vw, 84px) auto;
   padding: 80px var(--space-inline);
   text-align: center;
-  background: var(--color-green-light);
+  background: var(--color-green);
   border-radius: var(--radius-card);
 }
 .page .band h2 {
